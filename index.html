@@ -23,11 +23,11 @@ body{position:fixed;inset:0;display:flex;justify-content:center;font-family:-app
 </head>
 <body>
 <style>
-.calc{--u:60px;width:430px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;background:radial-gradient(120% 60% at 50% 0%,#2b2d31,#18191b 60%,#121314);padding:max(114px,calc(env(safe-area-inset-top) + 55px)) 10px max(12px,env(safe-area-inset-bottom));overflow:hidden}
+.calc{--u:54px;width:430px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;background:radial-gradient(120% 60% at 50% 0%,#2b2d31,#18191b 60%,#121314);padding:max(114px,calc(env(safe-area-inset-top) + 55px)) 10px max(12px,env(safe-area-inset-bottom));overflow:hidden}
 .brand{display:flex;justify-content:space-between;align-items:flex-end;height:15px;padding:0 6px;font:600 10px/1 -apple-system,Helvetica,Arial,sans-serif;letter-spacing:1.5px;color:#8b9097}
 .brand b{color:#e7e8ea;font-size:12px;letter-spacing:2px}
 .brand i{font-style:normal;color:var(--al);letter-spacing:3px}
-.bez{flex:0 1 200px;min-height:140px;margin-bottom:auto;background:#060707;border-radius:13px;padding:7px;box-shadow:0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px #000}
+.bez{flex:1 1 auto;min-height:200px;margin-bottom:8px;background:#060707;border-radius:13px;padding:7px;box-shadow:0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px #000}
 .lcd{height:100%;border-radius:5px;background:linear-gradient(#d6e0ce,var(--lcd));color:var(--ink);padding:2px 9px 6px;display:flex;flex-direction:column;overflow:hidden;box-shadow:inset 0 2px 8px rgba(0,0,0,.3);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 .st{flex:none;display:flex;align-items:center;gap:7px;height:19px;font:700 13px/1 -apple-system,Helvetica,Arial,sans-serif}
 .st .sp{flex:1}
@@ -56,7 +56,7 @@ sub{font-size:.6em;line-height:0}
 .mi .mn{min-width:20px}
 .mi .ck{margin-left:auto}
 .scr{position:absolute;right:0;top:20px;font-size:9px;line-height:1.1;text-align:center}
-.mgrid{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:3px}
+.mgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:3px}
 .mg{border:1.5px solid rgba(24,33,15,.45);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;font:600 11px/1.15 -apple-system,Helvetica,Arial,sans-serif;text-align:center;padding:1px}
 .mg .ic{font:700 20px/1.25 ui-monospace,Menlo,monospace}
 .mg .no{position:absolute;left:4px;top:2px;font-size:11px}
@@ -65,7 +65,7 @@ table.grid{border-collapse:collapse;width:100%;table-layout:fixed;font-size:17px
 .grid th.rn{width:22px}
 .grid td{border:1px solid rgba(24,33,15,.4);height:28px;text-align:right;padding:0 3px;white-space:nowrap;overflow:hidden}
 .grid td.ps{outline:2px dashed var(--ink);outline-offset:-3px}
-.gb{margin-top:auto;flex:none;text-align:right;font-size:23px;min-height:30px;white-space:nowrap;overflow:hidden;position:relative}
+.gb{margin-top:auto;flex:none;text-align:right;font-size:22px;min-height:27px;white-space:nowrap;overflow:hidden;position:relative}
 .gb.ed{text-align:left}
 .fl{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:21px;line-height:31px;padding:0 4px;border-radius:3px}
 .fk{font:500 17px -apple-system,Helvetica,Arial,sans-serif;white-space:nowrap}
@@ -688,7 +688,7 @@ class Menu{
  constructor(title,items,o={}){this.title=title;this.items=items;this.o=o;this.sel=o.sel||0;this.top=0}
  render(){
   if(this.o.grid){return'<div class="mgrid">'+this.items.map((it,i)=>`<div class="mg${i===this.sel?' sel':''}"><span class="no">${'123456789ABC'[i]}</span><span class="ic">${it.ic}</span>${it.l}</div>`).join('')+'</div>'}
-  const vis=this.title?4:5;if(this.sel<this.top)this.top=this.sel;if(this.sel>=this.top+vis)this.top=this.sel-vis+1;
+  const vis=this.title?5:6;if(this.sel<this.top)this.top=this.sel;if(this.sel>=this.top+vis)this.top=this.sel-vis+1;
   let h=this.title?`<div class="hd">${this.title}</div>`:'';
   for(let i=this.top;i<Math.min(this.items.length,this.top+vis);i++){const it=this.items[i];h+=`<div class="mi${i===this.sel?' sel':''}"><span class="mn">${this.lab(i)}</span><span>${it.l}</span>${it.on?'<span class="ck">◆</span>':''}</div>`}
   if(this.items.length>vis)h+=`<div class="scr">${this.top>0?'▲':''}<br>${this.top+vis<this.items.length?'▼':''}</div>`;return h}
@@ -710,7 +710,7 @@ class Form{
  constructor(title,fields,onExec){this.title=title;this.f=fields;this.sel=0;this.ed=null;this.top=0;this.onExec=onExec;this.flash=null}
  insertTok(t){if(!this.ed)this.ed=new Ed([]);this.ed.ins(t)}
  val(fd){if(fd.opts)return fd.opts[fd.get()];const v=fd.get();if(v==null)return'';if(isC(v))return fmtVal(v,'dec');return fmtDec(v)}
- render(){if(this.flash)return errH(this.flash);const VR=this.title?3:4;
+ render(){if(this.flash)return errH(this.flash);const VR=this.title?5:6;
   if(this.sel<this.top)this.top=this.sel;if(this.sel>=this.top+VR)this.top=this.sel-VR+1;
   let h=this.title?`<div class="hd">${this.title}</div>`:'';
   for(let i=this.top;i<Math.min(this.f.length,this.top+VR);i++){const fd=this.f[i],s=i===this.sel;h+=`<div class="fl${s?' sel':''}"><span class="fk">${fd.l}${fd.opts?'':' ='}</span><span class="fv">${s&&this.ed?this.ed.html():this.val(fd)}</span></div>`}
@@ -762,7 +762,7 @@ class Grid{
   if(keyTok(k)){this.ed=new Ed([]);this.ed.edKey(k)}}
  render(){
   if(this.flash)return errH(this.flash);
-  const R=this.c.rows(),Cn=this.c.cols(),VR=this.c.vr||3,VC=Math.min(Cn,this.c.vc||4),hd=this.heads();
+  const R=this.c.rows(),Cn=this.c.cols(),VR=this.c.vr||4,VC=Math.min(Cn,this.c.vc||4),hd=this.heads();
   if(this.r<this.top)this.top=this.r;if(this.r>=this.top+VR)this.top=this.r-VR+1;if(this.col<this.left)this.left=this.col;if(this.col>=this.left+VC)this.left=this.col-VC+1;
   let h=this.c.title?`<div class="hd">${this.c.title}</div>`:'';
   h+='<table class="grid"><tr><th class="rn"></th>';for(let c=this.left;c<this.left+VC;c++)h+=`<th>${hd?hd[c]:c+1}</th>`;h+='</tr>';
@@ -773,10 +773,10 @@ class Grid{
 
 class ResList{
  constructor(title,lines,o={}){this.title=title;this.lines=lines;this.o=o;this.top=0}
- render(){const VR=this.title?3:4;let h=this.title?`<div class="hd">${this.title}</div>`:'';
+ render(){const VR=this.title?4:5;let h=this.title?`<div class="hd">${this.title}</div>`:'';
   for(let i=this.top;i<Math.min(this.lines.length,this.top+VR);i++){const[l,v]=this.lines[i];h+=`<div class="rl"><span class="rk">${l}</span><span class="rv">${v}</span></div>`}
   if(this.lines.length>VR)h+=`<div class="scr">${this.top>0?'▲':''}<br>${this.top+VR<this.lines.length?'▼':''}</div>`;return h}
- key(k){const VR=this.title?3:4;
+ key(k){const VR=this.title?4:5;
   if(k==='UP'){this.top=Math.max(0,this.top-1);return}if(k==='DOWN'){this.top=Math.max(0,Math.min(this.lines.length-VR,this.top+1));return}
   if(k==='EQ'&&this.o.onEQ)return this.o.onEQ();if(k==='CALC'&&this.o.onCALC)return this.o.onCALC();
   if(k==='AC'){if(this.o.onAC)return this.o.onAC();return pop()}}}
@@ -901,7 +901,7 @@ function tableRange(){const t=S.tbl;return new Form('Table Range',[{l:'Start',ge
 const PL={2:'a<i>x</i><sup>2</sup>+b<i>x</i>+c',3:'a<i>x</i><sup>3</sup>+b<i>x</i><sup>2</sup>+c<i>x</i>+d',4:'a<i>x</i><sup>4</sup>+b<i>x</i><sup>3</sup>+c<i>x</i><sup>2</sup>+d<i>x</i>+e'};
 const LET='abcde';
 function eqnMenu(){return new Menu('',[{l:'Simul Equation',act:()=>push(new Menu('Number of Unknowns?',[2,3,4].map(n=>({l:n+' unknowns',act:()=>push(simulGrid(n))})),{keys:{'2':0,'3':1,'4':2}}))},{l:'Polynomial',act:()=>push(new Menu('Degree?',[2,3,4].map(n=>({l:PL[n],act:()=>push(polyGrid(n))})),{keys:{'2':0,'3':1,'4':2}}))}],{keep:true})}
-function simulGrid(n){const M=S.eq.s[n];return new Grid({title:'Simultaneous, '+n+' unknowns',vc:4,heads:LET.slice(0,n+1).split(''),rows:()=>n,cols:()=>n+1,get:(r,c)=>M[r][c],set:(r,c,v)=>{M[r][c]=v;save()},adv:'right',
+function simulGrid(n){const M=S.eq.s[n];return new Grid({title:'Simultaneous, '+n+' unknowns',vc:5,heads:LET.slice(0,n+1).split(''),rows:()=>n,cols:()=>n+1,get:(r,c)=>M[r][c],set:(r,c,v)=>{M[r][c]=v;save()},adv:'right',
  onAC:g=>{if(M.flat().every(v=>v===0))pop();else{M.forEach(r=>r.fill(0));save()}},
  onEQ:()=>{let x;try{x=simulSolve(M)}catch(e){if(e.t==='No Solution'||e.t==='Infinite Solution'){push(new Msg(`<div class="box"><b>${e.t}</b>[AC]</div>`));return}throw e}
   push(new Step('Simultaneous',x.map((v,i)=>['<i>'+'xyzt'[i]+'</i>=',fmtVal(v,'exact'),v])))}})}
@@ -958,7 +958,7 @@ function setCell(r,c,tk){const k=cellKey(r,c);if(!tk.length){delete S.sheet[k];r
  if(tk[0]==='='){const f=refTokens(tk.slice(1));if(f.some(t=>t.includes('?'))){S.sheet[k]={f:true,tk:f,v:'ERROR'};return}parse(f,{sheet:true});S.sheet[k]={f:true,tk:f,v:0}}
  else{const v=real(evalTop(parse(refTokens(tk),{sheet:true})));if(Math.abs(v)>=1e10&&false)throw ME();S.sheet[k]={f:false,tk:tk.slice(),v}}
  if(S.set.autoCalc)recalc()}
-function sheetGrid(){let paste=null;const g=new Grid({vc:4,vr:4,heads:['A','B','C','D','E'],rows:()=>45,cols:()=>5,raw:true,
+function sheetGrid(){let paste=null;const g=new Grid({vc:4,vr:5,heads:['A','B','C','D','E'],rows:()=>45,cols:()=>5,raw:true,
  get:(r,c)=>{const cl=S.sheet[cellKey(r,c)];return cl?cl.v:null},
  show:(r,c)=>{const cl=S.sheet[cellKey(r,c)];if(!cl)return'';if(cl.f&&S.set.showCell==='F')return'='+tokHTML(cl.tk,-1);return cl.v==='ERROR'?'ERROR':fmtDec(cl.v)},
  editInit:(r,c)=>{const cl=S.sheet[cellKey(r,c)];return[]},
