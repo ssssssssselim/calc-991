@@ -35,6 +35,42 @@ body{position:fixed;inset:0;display:flex;justify-content:center;font-family:-app
 .st .iv{background:var(--ink);color:var(--lcd);border-radius:2px;padding:2px 3px 1px;font-size:10px}
 .lb{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;overflow:hidden}
 .inp{position:relative;flex:none;font-size:25px;line-height:1.32;word-break:break-all;overflow:hidden;max-height:4em}
+.calc.short{padding-top:95px;padding-bottom:10px}.short .grid td{height:25px}
+.inp.mt{white-space:nowrap;word-break:normal;max-height:none;overflow:hidden;padding:1px 2px 2px}
+.ten{font-size:.6em;font-weight:700}
+.mt .fr,.gb .fr,.fl .fr,.hd .fr{font-size:.84em}.fr .fr{font-size:.86em}
+.fr>span{white-space:nowrap}
+.rad{position:relative;display:inline-block;padding-left:.58em;line-height:1.12;margin:.08em 1px 0}
+.rad svg{position:absolute;left:0;top:0;width:.6em;height:100%;overflow:visible}
+.rad path{fill:none;stroke:currentColor;stroke-width:1.7px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.rb{display:inline-block;border-top:1.7px solid currentColor;padding:1px 2px 0 1px}
+.ix{display:inline-block;font-size:.55em;line-height:1;vertical-align:.85em;margin-right:-.5em;position:relative;z-index:1}
+.sup{display:inline-block;font-size:.64em;line-height:1.1;vertical-align:.62em;margin-left:1px}
+.sup .sup{font-size:.8em}
+.sub{display:inline-block;font-size:.62em;line-height:1.1;vertical-align:-.35em}
+.abs{display:inline-block;border:solid currentColor;border-width:0 1.7px;padding:0 3px;margin:0 2px;line-height:1.12}
+.big{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin-right:3px}
+.big .lim{font-size:.56em}.big .sym{font-size:1.35em;line-height:.95}
+.at{display:inline-block;border-left:1.7px solid currentColor;margin-left:2px;padding:.45em 0 0 2px;line-height:1}
+.sl{display:inline-block;min-width:.62em;height:.98em;border:1.3px dashed currentColor;border-radius:1px;vertical-align:-.12em;text-align:left;line-height:1;opacity:.75}
+.sl .cur{height:.9em;vertical-align:-.1em}
+.cur.cw{width:0;height:0;border:solid transparent;border-width:.32em 0 .32em .42em;border-left-color:currentColor;background:none;vertical-align:0}
+.mk{position:absolute;top:4px;font:700 17px/1 -apple-system,Helvetica,Arial,sans-serif;background:#d3ddca}.mk.l{left:-3px}.mk.r{right:-3px}
+.mth{display:inline-block;font:700 12px/1 ui-monospace,Menlo,monospace;border:1.5px solid currentColor;border-radius:3px;padding:1px 3px 0}
+.tpl{flex:none;padding-top:4px}.tl{display:inline-block;font-size:23px;line-height:1.5;white-space:nowrap}.nb{white-space:nowrap}
+.cf{font-weight:400;padding:0 2px;border-radius:2px}.cf.sel{background:var(--ink);color:var(--lcd)}
+.sim{border-collapse:collapse;font-size:22px;line-height:1.45;border-left:2px solid currentColor;border-radius:9px;padding-left:4px}.sim td{padding:0 0 0 3px;text-align:right;white-space:nowrap}
+.gb.ed{position:absolute;left:0;right:0;bottom:0;background:#cfdac6;border-top:1px solid rgba(24,33,15,.35);padding:2px 2px 0}
+.rl.lf{justify-content:flex-start}.rl.nl .rv{white-space:normal;flex:1;line-height:1.6;overflow:visible}
+.kl{display:inline-block;white-space:nowrap}.kl sup{line-height:0}
+.q{display:inline-block;width:.5em;height:.52em;background:currentColor;border-radius:1px;margin:0 1px}.q.o{background:none;border:1.3px solid currentColor}
+.k sup .q,.k sub .q{width:.62em;height:.62em}
+.kf{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;gap:2px;line-height:1;font-size:.86em}
+.kf>:first-child{padding-bottom:0}.kf .q{width:.56em;height:.5em;position:relative}
+.kf .q:first-child{margin-bottom:3px}.kf .q:first-child::after{content:"";position:absolute;left:-3px;right:-3px;bottom:-3.5px;height:1.5px;background:currentColor}
+.kf.w{gap:0;font-size:.62em}.kf.w b{font-weight:700}.kf.w b:first-child{border-bottom:1px solid currentColor;padding:0 2px}
+.kr{border-top:1.5px solid currentColor;display:inline-block;line-height:.9;padding:1px 0 0}
+.lbl sup,.lbl sub{font-size:.75em;line-height:0}.lbl sub{vertical-align:-.1em}.lbl sup{vertical-align:.4em}
 .inp.ow .cur{width:.6em;height:2px;vertical-align:-.15em}
 .res,.resm{margin-top:auto;flex:none;text-align:right;line-height:1.2}
 .res{font-size:40px;white-space:nowrap;overflow:hidden}
@@ -118,7 +154,7 @@ body.al .lbl .a{color:#ff8fa8;text-shadow:0 0 6px var(--al)}
 /* ================= storage & state ================= */
 const $=s=>document.querySelector(s);
 const LS={get(k,d){try{const v=localStorage.getItem('c991_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('c991_'+k,JSON.stringify(v))}catch(e){}}};
-const DEFSET={io:'LM',angle:'D',fmt:'Norm',fmtN:1,engSym:false,frac:'d/c',cplx:'a+bi',freq:false,autoCalc:true,showCell:'F',eqCx:true,tableG:true,dmark:'.',dsep:false,small:false};
+const DEFSET={io:'MM',angle:'D',fmt:'Norm',fmtN:1,engSym:false,frac:'d/c',cplx:'a+bi',freq:false,autoCalc:true,showCell:'F',eqCx:true,tableG:true,dmark:'.',dsep:false,small:false};
 const zeros=(r,c)=>Array.from({length:r},()=>Array(c).fill(0));
 const S={mode:LS.get('mode','calc'),shift:false,alpha:false,sto:false,ins:true,
  set:Object.assign({},DEFSET,LS.get('set',{})),
@@ -132,6 +168,8 @@ const S={mode:LS.get('mode','calc'),shift:false,alpha:false,sto:false,ins:true,
  dv:Object.assign({x:0,s:1,m:0,lo:0,hi:0,area:0,N:0,p:0,lam:0},LS.get('dv',{})),dlist:[],
  ratio:Object.assign({A:1,B:1,C:1,D:1},LS.get('ratio',{})),
  sheet:{},clip:null};
+if(!/^(MM|MD|LL|LD)$/.test(S.set.io))S.set.io='MM';
+const mathIO=()=>S.set.io[0]==='M'&&S.mode!=='base';
 if(!['calc','cmplx','base','matrix','vector','stat','dist','sheet','table','eqn','ineq','ratio'].includes(S.mode))S.mode='calc';
 function save(){for(const k of ['mode','set','vars','mats','vcts','tbl','eq','dv','ratio'])LS.set(k,S[k]);LS.set('ans',(typeof S.ans==='number'||isC(S.ans))?S.ans:0)}
 
@@ -241,10 +279,10 @@ const isDig=t=>/^[0-9]$/.test(t)||t==='.'||(S.mode==='base'&&isHex(t));
 const POSTFIX=new Set(['²','³','⁻¹','!','%','°','ʳ','ᵍ']);
 const LOWPOST=t=>t&&(t[0]==='⇢'||t==='x̂'||t==='ŷ'||t==='x̂₁'||t==='x̂₂'||t==='▸t');
 const ATOMS=new Set(['π','e','i','Ans','Ran#','MatA','MatB','MatC','MatD','MatAns','VctA','VctB','VctC','VctD','VctAns','(','$']);
-function startsPrim(t){if(t==null)return false;return isDig(t)||t==='ᴇ'||isFnOpen(t)||VARS.has(t)||ATOMS.has(t)||t[0]==='¢'||t[0]==='§'||t[0]==='@'}
+function startsPrim(t){if(t==null)return false;return isDig(t)||t==='ᴇ'||isFnOpen(t)||VARS.has(t)||ATOMS.has(t)||t[0]==='¢'||t[0]==='§'||t[0]==='@'||(t[0]==='⟦'&&t!=='⟦P')}
 const OPLIKE=new Set(['+','−','×','÷','^(','²','³','⁻¹','!','%','nPr','nCr','ˣ√(','⌟','•','and','or','xor','xnor','x̂','ŷ','x̂₁','x̂₂','▸t','∠','▸r∠θ','▸a+bi','°','ʳ','ᵍ']);
 const SVN={'x̄':'x̄','ȳ':'ȳ','σx':'σ<sub>x</sub>','sx':'s<sub>x</sub>','σy':'σ<sub>y</sub>','sy':'s<sub>y</sub>','σ²x':'σ<sup>2</sup><sub>x</sub>','s²x':'s<sup>2</sup><sub>x</sub>','σ²y':'σ<sup>2</sup><sub>y</sub>','s²y':'s<sup>2</sup><sub>y</sub>','minX':'min(x)','maxX':'max(x)','minY':'min(y)','maxY':'max(y)','Q1':'Q<sub>1</sub>','Q3':'Q<sub>3</sub>','Med':'Med','n':'n','a':'a','b':'b','c':'c','r':'r'};
-const DISP={'(−)':'<span class="ng">−</span>','ᴇ':'ᴇ','nPr':'<b>P</b>','nCr':'<b>C</b>','x':'<i>x</i>','y':'<i>y</i>','ˣ√(':'<sup>x</sup>√(','•':'•','and':' and ','or':' or ','xor':' xor ','xnor':' xnor ','ᵈ':'d','ʰ':'h','ᵇ':'b','ᵒ':'o','i':'<i>i</i>','x̂₁':'x̂<sub>1</sub>','x̂₂':'x̂<sub>2</sub>','°′″':'°','ʳ':'<sup>r</sup>','ᵍ':'<sup>g</sup>','°':'<sup>o</sup>',':':':','³√(':'<sup>3</sup>√(','⁻¹':'<sup>−1</sup>'};
+const DISP={'(−)':'<span class="ng">−</span>','ᴇ':'×<span class="ten">10</span>','nPr':'<b>P</b>','nCr':'<b>C</b>','x':'<i>x</i>','y':'<i>y</i>','ˣ√(':'<sup>x</sup>√(','•':'•','and':' and ','or':' or ','xor':' xor ','xnor':' xnor ','ᵈ':'d','ʰ':'h','ᵇ':'b','ᵒ':'o','i':'<i>i</i>','x̂₁':'x̂<sub>1</sub>','x̂₂':'x̂<sub>2</sub>','°′″':'°','ʳ':'<sup>r</sup>','ᵍ':'<sup>g</sup>','°':'<sup>o</sup>',':':':','³√(':'<sup>3</sup>√(','⁻¹':'<sup>−1</sup>'};
 function dispTok(t){
  if(DISP[t]!==undefined)return DISP[t];
  if(isHex(t))return t[1];
@@ -254,29 +292,46 @@ function dispTok(t){
  if(t[0]==='⇢'){const c=CONVF[+t.slice(1)];return c[0]+'▸'+c[1]}
  if(t[0]==='@')return esc(t.slice(1));
  return esc(t)}
+/* textbook templates sit in the token list as ⟦type … ⟧| … ⟧ */
+const TSLOT={F:2,X:3,R:1,C:1,N:2,P:1,T:1,E:1,L:2,A:1,I:3,D:2,S:3};
+const TPL={'⌟':'F','⌟m':'X','√(':'R','³√(':'C','ˣ√(':'N','^(':'P','10^(':'T','e^(':'E','㏒':'L','Abs(':'A','∫(':'I','d/dx(':'D','Σ(':'S'};
+const rad=(h,ix)=>(ix!==undefined?`<span class="ix">${ix}</span>`:'')+`<span class="rad"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><desc>√</desc><path d="M.5 12.5 3 11 6 19 9.6 .8"/></svg><span class="rb">${h}</span></span>`;
+const frH=(a,b)=>`<span class="fr"><span class="nu">${a}</span><span class="de">${b}</span></span>`;
+const spH=h=>`<span class="sup">${h}</span>`;
+const LIM=(sym,up,lo)=>`<span class="big"><span class="lim">${up}</span><span class="sym">${sym}</span><span class="lim">${lo}</span></span>`;
+const XI='<i>x</i>';
+const TDRAW={F:s=>frH(s[0],s[1]),X:s=>s[0]+frH(s[1],s[2]),R:s=>rad(s[0]),C:s=>rad(s[0],3),N:s=>rad(s[1],s[0]),P:s=>spH(s[0]),T:s=>'10'+spH(s[0]),E:s=>'<i>e</i>'+spH(s[0]),L:s=>`log<span class="sub">${s[0]}</span>(${s[1]})`,A:s=>`<span class="abs">${s[0]}</span>`,
+ I:s=>LIM('∫',s[2],s[1])+s[0]+'d'+XI,D:s=>frH('d','d'+XI)+`(${s[0]})<span class="at"><span class="sub">${XI}=${s[1]}</span></span>`,S:s=>LIM('Σ',s[2],XI+'='+s[1])+`(${s[0]})`};
+function mathHTML(tk,cur,wrap){let i=0;const C1=wrap?'<span class="cur cw"></span>':CURH;
+ const seq=()=>{let h='';for(;;){if(i===cur)h+=C1;const t=tk[i];if(t===undefined||t[0]==='⟧')return h;
+  if(t[0]==='⟦'){i++;const n=TSLOT[t[1]],s=[];for(let j=0;j<n;j++){const x=seq();s.push(x===''||x===C1?`<span class="sl">${x}</span>`:x);i++}h+=TDRAW[t[1]](s)}
+  else{h+=dispTok(t);i++}}};
+ return seq()}
 const CURH='<span class="cur"></span>';
-function tokHTML(tk,cur){let h='';for(let i=0;i<tk.length;i++){if(i===cur)h+=CURH;h+=dispTok(tk[i])}if(cur===tk.length)h+=CURH;return h}
+function tokHTML(tk,cur){if(tk.some(t=>t[0]==='⟦'))return mathHTML(tk,cur);let h='';for(let i=0;i<tk.length;i++){if(i===cur)h+=CURH;h+=tk[i]===':'&&!mathIO()&&S.mode!=='sheet'?':<br>':dispTok(tk[i])}if(cur===tk.length)h+=CURH;return h}
+function cleanTbl(){const m=S.set.io[0]==='M',bad=t=>m?(TPL[t]!==undefined):t[0]==='⟦';for(const k of['f','g'])if(S.tbl[k].some(bad))S.tbl[k]=[]}
 
 /* ================= parser ================= */
 function parse(tk,o={}){
  let p=0;
  const pk=()=>tk[p];
  const err=()=>{throw SE(p)};
- const close=()=>{if(tk[p]===')'){p++;return}if(p>=tk.length)return;err()};
+ const close=()=>{if(tk[p]===')'){p++;return}if(p>=tk.length||tk[p][0]==='⟧')return;err()};
+ const slots=n=>{const a=[];for(let i=0;i<n;i++){a.push(expr());if(pk()!==(i<n-1?'⟧|':'⟧'))err();p++}return a};
  const expr=()=>orx();
  function orx(){let a=andx();while(['or','xor','xnor'].includes(pk())){const op=tk[p++];a={k:'b',op,a,b:andx()}}return a}
  function andx(){let a=sum();while(pk()==='and'){p++;a={k:'b',op:'and',a,b:sum()}}return a}
  function sum(){let a=prod();while(pk()==='+'||pk()==='−'){const op=tk[p++];a={k:'b',op,a,b:prod()}}return a}
- function prod(){let a=dotp();while(pk()==='×'||pk()==='÷'){const op=tk[p++];a={k:'b',op,a,b:dotp()}}return a}
+ function prod(){let a=dotp();while(pk()==='×'||pk()==='÷'){const op=tk[p++],s0=p,b=dotp();if(op==='÷'&&b.im&&o.par)o.par.push([s0,p]);a={k:'b',op,a,b}}return a}
  function dotp(){let a=perm();while(pk()==='•'){p++;a={k:'b',op:'•',a,b:perm()}}return a}
  function perm(){let a=imp();while(['nPr','nCr','∠'].includes(pk())){const op=tk[p++];a={k:'b',op,a,b:imp()}}return a}
- function imp(){let a=low();while(p<tk.length&&startsPrim(pk()))a={k:'b',op:'×',a,b:low()};return a}
+ function imp(){let a=low();while(p<tk.length&&startsPrim(pk()))a={k:'b',op:'×',a,b:low(),im:true};return a}
  function low(){let a=neg();while(LOWPOST(pk()))a={k:'p',op:tk[p++],a};return a}
  function neg(){const t=pk();if(t==='(−)'||t==='−'){p++;return{k:'u',a:neg()}}if(t==='+'){p++;return neg()}
   if(S.mode==='base'&&['ᵈ','ʰ','ᵇ','ᵒ'].includes(t)){p++;return baseNum({'ᵈ':10,'ʰ':16,'ᵇ':2,'ᵒ':8}[t])}
   return frac()}
  function frac(){let a=pw();if(pk()==='⌟'){p++;const b=pw();if(pk()==='⌟'){p++;return{k:'mix',a,b,c:pw()}}return{k:'b',op:'÷',a,b}}return a}
- function pw(){let a=post(prim());while(pk()==='^('||pk()==='ˣ√('){const op=tk[p++];const b=expr();close();a=post({k:'b',op:op==='^('?'^':'xrt',a,b})}return a}
+ function pw(){let a=post(prim());while(pk()==='^('||pk()==='ˣ√('||pk()==='⟦P'){if(pk()==='⟦P'){p++;a=post({k:'b',op:'^',a,b:slots(1)[0]});continue}const op=tk[p++];const b=expr();close();a=post({k:'b',op:op==='^('?'^':'xrt',a,b})}return a}
  function post(a){for(;;){const t=pk();
   if(t==='°′″'){p++;const parts=[a];while(parts.length<3&&/^[0-9.]$/.test(pk()||'')){const sv=p;const n=number();if(pk()==='°′″'){p++;parts.push(n)}else{p=sv;break}}a={k:'dms',parts};continue}
   if(POSTFIX.has(t)||(t&&t[0]==='_')){p++;a={k:'p',op:t,a};continue}
@@ -293,6 +348,10 @@ function parse(tk,o={}){
   if(!t||!/^[A-E]$/.test(t))err();p++;if(pk()==='$'){ar=true;p++}let s='';while(p<tk.length&&/^[0-9]$/.test(tk[p]))s+=tk[p++];
   const r=parseInt(s,10);if(!s||r<1||r>45)err();return{c:'ABCDE'.indexOf(t),r:r-1}}
  function prim(){const t=pk();if(t==null)err();
+  if(t[0]==='⟦'&&t!=='⟦P'){const pos=++p,a=slots(TSLOT[t[1]]);const f=(n,args)=>({k:'f',f:n,args,pos});
+   switch(t[1]){case 'F':return{k:'b',op:'÷',a:a[0],b:a[1]};case 'X':return{k:'mix',a:a[0],b:a[1],c:a[2]};case 'N':return{k:'b',op:'xrt',a:a[0],b:a[1]};
+    case 'R':return f('√(',a);case 'C':return f('³√(',a);case 'T':return f('10^(',a);case 'E':return f('e^(',a);case 'L':return f('log(',a);case 'A':return f('Abs(',a);
+    case 'I':return f('∫(',a);case 'D':return f('d/dx(',a);case 'S':return f('Σ(',a)}}
   if(t[0]==='@'){p++;const m=/^@\$?([A-E])\$?(\d+)$/.exec(t);if(!m)err();return{k:'cell',c:'ABCDE'.indexOf(m[1]),r:+m[2]-1}}
   if(isDig(t)&&t!=='.'&&S.mode==='base')return baseNum({DEC:10,HEX:16,BIN:2,OCT:8}[S.base]);
   if(isDig(t)||t==='ᴇ')return number();
@@ -300,7 +359,7 @@ function parse(tk,o={}){
   if(o.sheet&&(t==='$'||/^[A-E]$/.test(t))&&(tk[p+1]==='$'||/^[0-9]$/.test(tk[p+1]||''))){const c=cellRef();return{k:'cell',c:c.c,r:c.r}}
   if(isFnOpen(t)){p++;const pos=p;const args=[];
    if(['Sum(','Mean(','Min(','Max('].includes(t)){const a=cellRef();if(pk()!==':')err();p++;const b=cellRef();close();return{k:'rng',f:t,a,b}}
-   if(pk()===')'||p>=tk.length)err();args.push(expr());while(pk()===','){p++;args.push(expr())}close();return{k:'f',f:t,args,pos}}
+   if(pk()===')'||p>=tk.length||pk()[0]==='⟧')err();args.push(expr());while(pk()===','){p++;args.push(expr())}close();return{k:'f',f:t,args,pos}}
   p++;
   if(VARS.has(t))return{k:'v',n:VARNAME[t]||t};
   if(t==='π')return{k:'n',v:Math.PI};if(t==='e')return{k:'n',v:Math.E};
@@ -505,20 +564,52 @@ function normCD(lo,hi,s,m){if(!(s>0))throw ME();const a=(lo-m)/s/Math.SQRT2,b=(h
 /* ================= formatting ================= */
 function rat(x,maxQ,tol){tol=tol||1e-12;if(!isFinite(x))return null;const s=x<0?-1:1,y=Math.abs(x);let h0=0,h1=1,k0=1,k1=0,b=y;
  for(let i=0;i<40;i++){const a=Math.floor(b),h2=a*h1+h0,k2=a*k1+k0;if(k2>maxQ)break;h0=h1;h1=h2;k0=k1;k1=k2;if(Math.abs(y-h1/k1)<=tol*Math.max(1,y))return h1>=1e10?null:[s*h1,k1];const fr=b-a;if(fr<1e-15)break;b=1/fr}return null}
+/* sums of rational multiples of square roots: Map radicand -> [p,q] */
+const LIMQ=1e13;
+function qn(p,q){if(q<0){p=-p;q=-q}const g=gcd(p,q)||1;p/=g;q/=g;return Math.abs(p)>LIMQ||q>LIMQ?null:[p,q]}
+function sxAdd(a,b,sg){const o=new Map(a);for(const[m,[p,q]]of b){const z=o.get(m)||[0,1];const r=qn(z[0]*q+sg*p*z[1],z[1]*q);if(!r)return null;o.set(m,r)}return sxTrim(o)}
+function sxTrim(o){for(const[m,r]of[...o])if(r[0]===0)o.delete(m);return o.size>4?null:o}
+function sxMul(a,b){let o=new Map();for(const[m,x]of a)for(const[n,y]of b){const[k,r]=sqExtract(m*n);if(m*n>1e9)return null;const c=qn(x[0]*y[0]*k,x[1]*y[1]);if(!c)return null;const z=o.get(r)||[0,1],w=qn(z[0]*c[1]+c[0]*z[1],z[1]*c[1]);if(!w)return null;o.set(r,w)}return sxTrim(o)}
+function sxInv(a){if(a.size===0||a.size>2)return null;const e=[...a];if(e.length===1){const[m,[p,q]]=e[0];const c=qn(q,p*m);return c&&new Map([[m,c]])}
+ const cj=new Map([e[0],[e[1][0],[-e[1][1][0],e[1][1][1]]]]),d=sxMul(a,cj);if(!d||d.size!==1||!d.has(1))return null;const i=sxInv(d);return i&&sxMul(cj,i)}
+const sxNum=a=>{let t=0;for(const[m,[p,q]]of a)t+=p/q*Math.sqrt(m);return t};
+const sxQ=(p,q)=>p===0?new Map():new Map([[1,[p,q]]]);
+function sxOf(x){if(typeof x!=='number'||!isFinite(x)||Math.abs(x)>=1e10)return null;if(x===0)return new Map();if(Math.abs(x)<1e-9)return null;
+ if(Number.isInteger(x))return sxQ(x,1);let r=rat(x,9999);if(r)return sxQ(r[0],r[1]);
+ r=rat(x*x,9999,1e-11);if(!r||r[0]<=0)return null;const[k,m]=sqExtract(r[0]*r[1]);if(m===1||m>=1e4)return null;const c=qn((x<0?-1:1)*k,r[1]);return c&&new Map([[m,c]])}
+const SPEC=[];for(const a of[1,-1])for(const b of[1,-1]){SPEC.push(new Map([[6,[a,4]],[2,[b,4]]]));SPEC.push(new Map([[1,[2*a,1]],[3,[b,1]]]))}
+function sx(n){try{switch(n.k){
+ case 'n':{const v=n.v;if(Number.isInteger(v))return Math.abs(v)<1e10?(v===0?new Map():sxQ(v,1)):null;const t=String(v);if(t.includes('e'))return null;const d=t.split('.')[1].length;if(d>9)return null;const c=qn(Math.round(v*10**d),10**d);return c&&sxQ(c[0],c[1])}
+ case 'v':return sxOf(S.vars[n.n]);
+ case 'ans':return S.ansEx&&S.ansEx.v===S.ans?S.ansEx.m:sxOf(S.ans);
+ case 'u':{const a=sx(n.a);return a&&sxMul(a,sxQ(-1,1))}
+ case 'mix':{const a=sx(n.a),b=sx(n.b),c=sx(n.c);if(!a||!b||!c)return null;const i=sxInv(c),f=i&&sxMul(b,i);return f&&sxAdd(a,f,sxNum(a)<0?-1:1)}
+ case 'p':{if(n.op==='²'||n.op==='³'||n.op==='⁻¹'||n.op==='%'){const a=sx(n.a);if(!a)return null;if(n.op==='⁻¹')return sxInv(a);if(n.op==='%')return sxMul(a,sxQ(1,100));const b=sxMul(a,a);return n.op==='²'?b:b&&sxMul(b,a)}break}
+ case 'b':{if(['+','−','×','÷'].includes(n.op)){const a=sx(n.a),b=a&&sx(n.b);if(!b)return null;if(n.op==='+')return sxAdd(a,b,1);if(n.op==='−')return sxAdd(a,b,-1);if(n.op==='×')return sxMul(a,b);const i=sxInv(b);return i&&sxMul(a,i)}
+  if(n.op==='^'){const e=ev(n.b,{});if(Number.isInteger(e)&&Math.abs(e)<=30){let a=sx(n.a);if(!a)return null;if(e<0){a=sxInv(a);if(!a)return null}let r=sxQ(1,1);for(let i=0;i<Math.abs(e);i++){r=sxMul(r,a);if(!r)return null}return r}}break}
+ case 'f':{if(n.f==='√('){const a=sx(n.args[0]);if(a&&a.size===1&&a.has(1)){const[p,q]=a.get(1);if(p>0&&p*q<1e10){const[k,m]=sqExtract(p*q);const c=qn(k,q);return c&&new Map([[m,c]])}}}
+  if(['∫(','d/dx('].includes(n.f))return null;const v=ev(n,{});const r=sxOf(v);if(r)return r;if(/^(sin|cos|tan)\($/.test(n.f))for(const m of SPEC)if(Math.abs(sxNum(m)-v)<1e-13)return m;return null}}
+ return sxOf(ev(n,{}))}catch(e){return null}}
+const digitsOK=(p,q)=>String(Math.abs(p)).length+String(q).length+1<=10;
+function sxHTML(m,mixed){const e=[...m];if(!e.length||e.length>2)return null;
+ if(e.length===1&&e[0][0]===1){const[p,q]=e[0][1];if(q===1||!digitsOK(p,q))return null;if(mixed){const a=Math.abs(p),w=Math.floor(a/q);if(w&&String(w).length+String(a%q).length+String(q).length+2>10)return null}return fracHTML(p,q,mixed)}
+ if(!mathIO())return null;e.sort((a,b)=>(b[0]===1)-(a[0]===1));let L=1;for(const[,[,q]]of e)L=lcm(L,q);if(L>=100&&e.length>1||L>=1e4)return null;let h='',lead=false;
+ for(let i=0;i<e.length;i++){const[r,[p,q]]=e[i];const c=p*(L/q),a=Math.abs(c);if(r>=1000&&e.length>1||r>=1e4||a>=1e4)return null;const t=r===1?String(a):surd(a,r);if(i===0){if(c<0){if(e.length===1)lead=true;else h+='−'}h+=t}else h+=(c<0?'−':'+')+t}
+ return fracH(h,L,lead)}
 function fracH(numH,den,neg){return(neg?'−':'')+(den===1?numH:`<span class="fr"><span class="nu">${numH}</span><span class="de">${den}</span></span>`)}
-function fracHTML(p,q,mixed){const ng=p<0;p=Math.abs(p);if(S.set.io!=='LM'){return(ng?'−':'')+(mixed&&p>q?Math.floor(p/q)+'⌟'+p%q:p)+'⌟'+q}
+function fracHTML(p,q,mixed){const ng=p<0;p=Math.abs(p);if(!mathIO()){return(ng?'−':'')+(mixed&&p>q?Math.floor(p/q)+'⌟'+p%q:p)+'⌟'+q}
  if(mixed&&p>q){const w=Math.floor(p/q);p%=q;return(ng?'−':'')+w+fracH(p,q,false)}return fracH(p,q,ng)}
-const surd=(a,m)=>(a===1?'':a)+'√<span class="rt">'+m+'</span>';
+const surd=(a,m)=>(a===1?'':a)+rad(m);
 function exactForm(x,mixed){
  if(typeof x!=='number'||!isFinite(x))return null;const ax=Math.abs(x);if(ax>=1e10||ax<1e-9)return null;
  if(Math.abs(x-Math.round(x))<=1e-12*Math.max(1,ax))return null;
  let r=rat(x,9999);if(r){const s=fracHTML(r[0],r[1],mixed);return s}
- if(S.set.io!=='LM')return null;
+ if(!mathIO())return null;
  r=rat(x*x,9999,1e-11);
  if(r&&r[0]>0){const P=r[0],Q=r[1],sp=Math.round(Math.sqrt(P)),sq=Math.round(Math.sqrt(Q));if(!(sp*sp===P&&sq*sq===Q)){const N=P*Q;if(N<1e10){let k=1,m=N;for(let f=2;f*f<=m;f++){const f2=f*f;while(m%f2===0){m/=f2;k*=f}}if(m>1&&m<1e4){const g=gcd(k,Q);return fracH(surd(k/g,m),Q/g,x<0)}}}}
- r=rat(x/Math.PI,999,1e-12);if(r&&Math.abs(r[0])<1e6){const a=Math.abs(r[0]);return fracH((a===1?'':a)+'π',r[1],r[0]<0)}
+ r=rat(x/Math.PI,999,1e-12);if(r&&Math.abs(r[0])<1e6){const a=Math.abs(r[0]);return(r[0]<0?'−':'')+(r[1]===1?(a===1?'':a):fracH(a,r[1],false))+'π'}
  return null}
-function hasExact(v){if(isC(v))return!!(exactForm(v.re)||exactForm(v.im));return exactForm(v)!==null}
+function hasExact(v,cf){if(isC(v)&&(cf||S.set.cplx)==='r∠θ')return!!(exactForm(Math.hypot(v.re,v.im))||exactForm(fromRad(Math.atan2(v.im,v.re))));if(isC(v))return!!(exactForm(v.re)||exactForm(v.im));return exactForm(v)!==null}
 function digStr(x,sig){const[m,e]=Math.abs(x).toExponential(sig-1).split('e');return[m.replace('.',''),+e]}
 function fixedStr(x,sig){if(x===0)return'0';let[d,E]=digStr(x,sig),s;
  if(E>=0)s=d.length<=E+1?d+'0'.repeat(E+1-d.length):d.slice(0,E+1)+'.'+d.slice(E+1);else s='0.'+'0'.repeat(-E-1)+d;
@@ -541,6 +632,7 @@ function fmtReal(x,style,mixed){if(style==='exact'){const e=exactForm(x,mixed);i
 function fmtCx(z,style,cf){if((cf||S.set.cplx)==='r∠θ'){const r=Math.hypot(z.re,z.im),t=fromRad(Math.atan2(z.im,z.re));return fmtReal(r,style)+'∠'+fmtReal(t,style)}
  let s='';if(z.re!==0)s=fmtReal(z.re,style);if(z.im!==0){const a=Math.abs(z.im);s+=(z.im<0?'−':(s?'+':''))+(Math.abs(a-1)<1e-15?'':fmtReal(a,style))+'<i>i</i>'}return s||'0'}
 function fmtVal(v,style,mixed,cf){if(isC(v))return fmtCx(v,style,cf);if(cf==='r∠θ'&&typeof v==='number')return fmtCx(C(v,0),style,cf);return fmtReal(v,style,mixed)}
+const fmtAuto=v=>fmtVal(v,S.set.io[1]==='D'?'dec':'exact');
 function fmtShort(x){if(x==null||x==='')return'';if(typeof x==='string')return x;if(isC(x))return fmtShort(x.re)+(x.im<0?'−':'+')+fmtShort(Math.abs(x.im))+'i';if(!isFinite(x))return'ERROR';if(x===0)return'0';
  const ax=Math.abs(x);if(ax>=1e6||ax<1e-3){const[m,e]=x.toExponential(2).split('e');return m.replace('-','−')+'ᴇ'+(+e)}return fixedStr(x,6).replace('-','−')}
 function dmsH(x){const ng=x<0;let a=Math.abs(x);let d=Math.floor(a),mf=(a-d)*60,m=Math.floor(mf+1e-9),s=+((mf-m)*60).toFixed(2);if(s>=60){s-=60;m++}if(m>=60){m-=60;d++}return(ng?'−':'')+d+'°'+m+'′'+(Math.round(s*100)/100)+'″'}
@@ -559,14 +651,17 @@ const vecH=v=>matH([v]);
 class Result{
  constructor(v,o={}){this.v=v;this.o=o;this.mixed=S.set.frac==='ab/c';this.engN=0;
   this.kind=v&&v.multi?'multi':isMat(v)?'mat':isVec(v)?'vec':S.mode==='base'?'base':'num';
-  this.view='dec';if(this.kind==='num'&&!o.dec&&!o.noExact&&S.set.io!=='LD'&&hasExact(v))this.view='exact'}
+  this.view='dec';if(this.kind==='num'&&!o.dec&&!o.noExact&&S.set.io[1]!=='D'&&this.hasEx())this.view='exact'}
+ exH(mixed){if(typeof this.v==='number'&&this.o.ex)return sxHTML(this.o.ex,mixed);return typeof this.v==='number'?exactForm(this.v,mixed):null}
+ hasEx(){return isC(this.v)?hasExact(this.v,this.o.disp):this.exH(this.mixed)!==null}
  html(){const v=this.v;switch(this.kind){
-  case 'multi':return v.multi.map(([l,x])=>`<div class="ml"><span>${l}=</span><span>${fmtVal(x,'dec')}</span></div>`).join('');
+  case 'multi':return v.multi.map(([l,x])=>l+'='+(this.o.dec?fmtDec(x):fmtAuto(x))).join((S.set.dmark==='.'?',':';')+' ');
   case 'mat':return matH(v.m);case 'vec':return vecH(v.v);case 'base':return baseH(v)}
-  switch(this.view){case 'exact':return fmtVal(v,'exact',this.mixed,this.o.disp);case 'dms':return dmsH(v);case 'eng':return engH(v,this.engN);case 'fact':return this.fh;default:return fmtVal(v,'dec',false,this.o.disp)}}
- tall(){return this.kind==='multi'||this.kind==='mat'||this.kind==='vec'||(this.kind==='base'&&S.base==='BIN')}
- sd(){if(this.kind!=='num')return;if(this.view==='exact')this.view='dec';else if(hasExact(this.v))this.view='exact';else this.view='dec'}
- mix(){if(this.kind!=='num'||isC(this.v))return;if(this.view!=='exact'){if(!rat(this.v,9999))return;this.view='exact'}this.mixed=!this.mixed}
+  if(isC(v)&&!mathIO()){const st=this.view==='exact'?'exact':'dec',pol=(this.o.disp||S.set.cplx)==='r∠θ';return pol?fmtReal(Math.hypot(v.re,v.im),st)+'<br>∠'+fmtReal(fromRad(Math.atan2(v.im,v.re)),st):(v.re?fmtReal(v.re,st)+'<br>':'')+fmtCx(C(0,v.im),st,'a+bi')}
+  switch(this.view){case 'exact':if(typeof v==='number'&&this.o.disp!=='r∠θ')return this.exH(this.mixed)||fmtDec(v);return fmtVal(v,'exact',this.mixed,this.o.disp);case 'dms':return dmsH(v);case 'eng':return engH(v,this.engN);case 'fact':return this.fh;default:return fmtVal(v,'dec',false,this.o.disp)}}
+ tall(){return(isC(this.v)&&!mathIO())||this.kind==='mat'||this.kind==='vec'||(this.kind==='base'&&S.base==='BIN')}
+ sd(){if(this.kind!=='num')return;if(this.view==='exact')this.view='dec';else if(this.hasEx())this.view='exact';else this.view='dec'}
+ mix(){if(this.kind!=='num'||isC(this.v))return;const e=this.o.ex;if(e?!(e.size===1&&e.has(1)):!rat(this.v,9999))return;if(this.view!=='exact'){if(this.exH(!this.mixed)===null)return;this.view='exact'}else if(this.exH(!this.mixed)===null)return;this.mixed=!this.mixed}
  eng(d){if(this.kind!=='num'||isC(this.v))return;if(this.view!=='eng'){this.view='eng';this.engN=d>0?1:(S.set.engSym?-1:0)}else{const n=this.engN+(d>0?1:-1);const e=Math.floor(Math.log10(Math.abs(this.v)||1)/3)*3+3*n,m=Math.abs(this.v)/Math.pow(10,e);if(m<1e10&&m>=1e-9)this.engN=n}}
  dms(){if(this.kind!=='num'||isC(this.v))return;this.view=this.view==='dms'?(this.o.dec?'dec':'dec'):'dms'}
  fact(){if(this.kind!=='num'||isC(this.v)||S.mode!=='calc')return;if(this.view==='fact'){this.view='dec';return}this.fh=factH(this.v);this.view='fact'}}
@@ -585,7 +680,7 @@ function keyTok(k){
  if(k==='A_ENG')return m==='cmplx'?'i':null;
  const T={'0':'0','1':'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7','8':'8','9':'9',DOT:'.',EXP:'ᴇ',ADD:'+',SUB:'−',MUL:'×',DIV:'÷',
   S_MUL:'nPr',S_DIV:'nCr',S_ADD:'Pol(',S_SUB:'Rec(',S_EXP:'π',A_EXP:'e',S_DOT:'Ran#',A_DOT:'RanInt#(',S_0:'Rnd(',
-  FRAC:'⌟',S_FRAC:'⌟',SQRT:'√(',S_SQRT:'³√(',SQ:'²',S_SQ:'³',POW:'^(',S_POW:'ˣ√(',LOG:'log(',S_LOG:'10^(',LN:'ln(',S_LN:'e^(',
+  FRAC:'⌟',S_FRAC:'⌟m',SQRT:'√(',S_SQRT:'³√(',SQ:'²',S_SQ:'³',POW:'^(',S_POW:'ˣ√(',LOG:'㏒',S_LOG:'10^(',LN:'ln(',S_LN:'e^(',
   NEG:'(−)',S_NEG:'log(',A_NEG:'A',DMS:'°′″',A_DMS:'B',INV:'⁻¹',S_INV:'!',A_INV:'C',
   SIN:'sin(',S_SIN:'sin⁻¹(',A_SIN:'D',COS:'cos(',S_COS:'cos⁻¹(',A_COS:'E',TAN:'tan(',S_TAN:'tan⁻¹(',A_TAN:'F',
   LP:'(',S_LP:'Abs(',RP:')',S_RP:',',A_RP:'x',A_SD:'y',A_MPLUS:'M',ANS:'Ans',S_ANS:'%',
@@ -594,25 +689,54 @@ function keyTok(k){
  return T[k]||null}
 function menuKeys(k){if(k==='S_7'&&S.mode!=='base'){push(constMenu());return true}if(k==='S_8'&&S.mode!=='base'){push(convMenu());return true}return false}
 
+const BINOP=new Set(['+','−','×','÷','nPr','nCr','•','∠','and','or','xor','xnor',':','=',',','(−)']);
 class Ed{
- constructor(tk){this.tk=tk||[];this.cur=this.tk.length;this.undo=null}
+ constructor(tk,lin){this.tk=tk||[];this.cur=this.tk.length;this.undo=null;this.lin=lin;this.wr=false}
+ math(){return!this.lin&&mathIO()}
  snap(){this.undo={tk:this.tk.slice(),cur:this.cur}}
- ins(t){this.snap();if(!S.ins&&this.cur<this.tk.length)this.tk.splice(this.cur,1,t);else this.tk.splice(this.cur,0,t);this.cur++}
- del(){if(this.cur>0){this.snap();if(!S.ins&&this.cur<this.tk.length)this.tk.splice(this.cur,1);else{this.tk.splice(this.cur-1,1);this.cur--}}}
+ closeOf(i){let d=0;for(let j=i;j<this.tk.length;j++){if(this.tk[j][0]==='⟦')d++;else if(this.tk[j]==='⟧'&&--d===0)return j}return this.tk.length}
+ openOf(i){let d=0;for(let j=i;j>=0;j--){if(this.tk[j]==='⟧')d++;else if(this.tk[j][0]==='⟦'&&--d===0)return j}return 0}
+ home(){let d=0;for(let j=this.cur-1;j>=0;j--){const t=this.tk[j];if(t==='⟧')d++;else if(t[0]==='⟦'){if(d===0)return j;d--}}return-1}
+ slotsOf(o){const c=this.closeOf(o),r=[];let d=0,st=o+1;for(let j=o;j<=c;j++){const t=this.tk[j];if(t[0]==='⟦')d++;else if(t==='⟧')d--;if((t==='⟧|'&&d===1)||j===c){r.push([st,j]);st=j+1}}return r}
+ before(){let j=this.cur-1;while(j>=0){const t=this.tk[j];
+  if(t==='⟧'){j=this.openOf(j)-1;continue}
+  if(t===')'){let d=0;while(j>=0){const u=this.tk[j];if(u===')')d++;else if((u==='('||isFnOpen(u))&&--d===0)break;j--}j--;continue}
+  if(t==='(−)'&&this.tk[j-1]==='ᴇ'){j--;continue}
+  if(t[0]==='⟦'||t==='⟧|'||t==='('||isFnOpen(t)||BINOP.has(t))break;j--}return j+1}
+ after(){const T=this.tk,i=this.cur,t=T[i];if(t===undefined||t[0]==='⟧'||BINOP.has(t)||t===')')return i;if(t[0]==='⟦')return this.closeOf(i)+1;
+  if(t==='('||isFnOpen(t)){let d=0;for(let j=i;j<T.length;j++){const u=T[j];if(u==='('||isFnOpen(u))d++;else if(u===')'&&--d===0)return j+1;if(u==='⟧'&&d>0&&this.openOf(j)<i)return j}return T.length}
+  let j=i;while(j<T.length&&(/^[0-9.]$/.test(T[j])))j++;return j>i?j:i+1}
+ ins(t){this.snap();
+  if(this.math()){const y=TPL[t],w=this.wr;this.wr=false;if(y)return this.tpl(y,w);if((t===':'||t==='=')&&this.home()>=0)return;this.tk.splice(this.cur,0,t);this.cur++;return}
+  t=t==='⌟m'?'⌟':t==='㏒'?'log(':t;
+  if(!S.ins&&this.cur<this.tk.length)this.tk.splice(this.cur,1,t);else this.tk.splice(this.cur,0,t);this.cur++}
+ tpl(y,w){let a=this.cur,inner=[];if(w){const e=this.after();inner=this.tk.splice(a,e-a)}else if(y==='F'){a=this.before();inner=this.tk.splice(a,this.cur-a)}
+  const arr=['⟦'+y,...inner];for(let i=1;i<TSLOT[y];i++)arr.push('⟧|');arr.push('⟧');this.tk.splice(a,0,...arr);this.cur=a+1+inner.length+(y==='F'&&inner.length?1:0)}
+ del(){if(this.cur<=0)return;const T=this.tk;
+  if(this.math()){this.wr=false;const t=T[this.cur-1];if(t==='⟧'){this.cur--;return}
+   if(t[0]==='⟦'||t==='⟧|'){this.snap();const o=t[0]==='⟦'?this.cur-1:this.home(),c=this.closeOf(o),sl=this.slotsOf(o),y=T[o][1],any=sl.some(([a,b])=>b>a);
+    if(t==='⟧|'&&y!=='F'&&any){this.cur--;return}
+    const keep='IDS'.includes(y)?sl.slice(0,1):sl;let nt=[],nc=0;for(const[a,b]of keep){if(this.cur>=b)nc+=b-a;nt.push(...T.slice(a,b))}
+    T.splice(o,c-o+1,...nt);this.cur=o+nc;return}}
+  this.snap();if(!this.math()&&!S.ins&&this.cur<T.length)T.splice(this.cur,1);else{T.splice(this.cur-1,1);this.cur--}}
+ vert(k){if(!this.math())return false;let c=this.cur;for(;;){const sv=this.cur;this.cur=c;const o=this.home();this.cur=sv;if(o<0)return false;const y=this.tk[o][1],sl=this.slotsOf(o),n=sl.findIndex(([a,b])=>c>=a&&c<=b);
+   const to={F:k==='UP'?{1:0}:{0:1},X:k==='UP'?{2:1}:{1:2},I:k==='UP'?{0:2,1:2}:{0:1,2:1},S:k==='UP'?{0:2,1:2}:{0:1,2:1}}[y];if(to&&to[n]!==undefined){this.cur=sl[to[n]][1];return true}c=o}}
  edKey(k){
+  if(k==='LEFT'||k==='RIGHT'||k==='S_LEFT'||k==='S_RIGHT')this.wr=false;
+  if((k==='S_LEFT'||k==='S_RIGHT')&&this.math()){const o=this.home();if(o>=0){this.cur=k==='S_LEFT'?o:this.closeOf(o)+1;return true}k=k.slice(2)}
   if(k==='LEFT'){this.cur=this.cur>0?this.cur-1:this.tk.length;return true}
   if(k==='RIGHT'){this.cur=this.cur<this.tk.length?this.cur+1:0;return true}
   if(k==='DEL'){this.del();return true}
-  if(k==='S_DEL'){S.ins=!S.ins;return true}
+  if(k==='S_DEL'){if(this.math())this.wr=!this.wr&&this.after()>this.cur;else S.ins=!S.ins;return true}
   if(k==='A_DEL'){if(this.undo){const u={tk:this.tk.slice(),cur:this.cur};this.tk=this.undo.tk;this.cur=this.undo.cur;this.undo=u}return true}
   const t=keyTok(k);if(t){this.ins(t);return true}return false}
- html(c=true){return tokHTML(this.tk,c?this.cur:-1)}}
+ html(c=true){return this.math()?mathHTML(this.tk,c?this.cur:-1,this.wr):tokHTML(this.tk,c?this.cur:-1)}}
 
 class CalcScreen extends Ed{
  constructor(){super([]);this.res=null;this.err=null;this.hi=-1;this.note='';this.stmt=null}
- insertTok(t){if(this.res){this.tk=(OPLIKE.has(t)||t[0]==='⇢'||t[0]==='_')?['Ans']:[];this.cur=this.tk.length;this.res=null;this.hi=-1;this.stmt=null}this.note='';this.ins(t)}
+ insertTok(t){if(this.res){this.tk=(OPLIKE.has(t)||t[0]==='⇢'||t[0]==='_')?[this.res.kind==='mat'?'MatAns':this.res.kind==='vec'?'VctAns':'Ans']:[];this.cur=this.tk.length;this.res=null;this.hi=-1;this.stmt=null}this.note='';this.ins(t)}
  render(){if(this.err)return errH(this.err.t,true);
-  let h=`<div class="inp${S.ins?'':' ow'}">${tokHTML(this.tk,this.res?-1:this.cur)}${this.note?`<span>${this.note}</span>`:''}</div>`;
+  let h=`<div class="inp${this.math()?' mt':S.ins?'':' ow'}">${this.html(!this.res)}${this.note?`<span>${this.note}</span>`:''}</div>`;
   if(this.res)h+=`<div class="${this.res.tall()?'resm':'res'}">${this.res.html()}</div>`;return h}
  key(k){
   if(this.err){if(k==='AC'){this.err=null;this.tk=[];this.cur=0;this.res=null}else if(k==='LEFT'||k==='RIGHT'){this.cur=Math.min(this.err.pos==null?this.tk.length:this.err.pos,this.tk.length);this.err=null;this.res=null}return}
@@ -624,7 +748,8 @@ class CalcScreen extends Ed{
    case 'AC':this.tk=[];this.cur=0;this.res=null;this.hi=-1;this.note='';this.stmt=null;return;
    case 'EQ':return this.evaluate(false);
    case 'S_EQ':return this.evaluate(true);
-   case 'UP':case 'DOWN':return this.histNav(k);
+   case 'UP':case 'DOWN':if(!this.res&&this.vert(k))return;return this.histNav(k);
+   case 'S_LEFT':case 'S_RIGHT':if(!this.res)this.edKey(k);return;
    case 'LEFT':case 'RIGHT':case 'DEL':if(this.res){this.res=null;this.note='';this.stmt=null;this.cur=k==='RIGHT'?0:this.tk.length;if(k!=='DEL')return}this.edKey(k);return;
    case 'STO':if(['calc','cmplx','base','stat','matrix','vector'].includes(m))S.sto=true;return;
    case 'S_STO':push(rclScreen());return;
@@ -642,18 +767,19 @@ class CalcScreen extends Ed{
   if(menuKeys(k))return;
   const t=keyTok(k);if(t)this.insertTok(t)}
  split(){const st=[[]];let d=0;for(const t of this.tk){if(t===':'&&d===0){st.push([]);continue}st[st.length-1].push(t)}return st}
- run(tk,dec){let disp=null;tk=tk.slice();const last=tk[tk.length-1];if(last==='▸r∠θ'||last==='▸a+bi'){disp=last==='▸r∠θ'?'r∠θ':'a+bi';tk.pop()}
-  const ast=parse(tk);const v=evalTop(ast);setAns(v);const R=new Result(v,{dec,noExact:noExact(ast),disp});if(hasDms(ast)&&R.kind==='num'&&!isC(v)&&!dec)R.view='dms';return R}
+ run(tk,dec,par){let disp=null;tk=tk.slice();const last=tk[tk.length-1];if(last==='▸r∠θ'||last==='▸a+bi'){disp=last==='▸r∠θ'?'r∠θ':'a+bi';tk.pop()}
+  const ast=parse(tk,{par});let ex=null;const ne=noExact(ast);if(S.mode!=='base'&&!ne)ex=sx(ast);const v=evalTop(ast);if(ex&&(typeof v!=='number'||Math.abs(sxNum(ex)-v)>1e-9*Math.max(1,Math.abs(v))))ex=null;setAns(v);S.ansEx=ex&&{v,m:ex};const R=new Result(v,{dec,noExact:ne,disp,ex});if(hasDms(ast)&&R.kind==='num'&&!isC(v)&&!dec)R.view='dms';return R}
  evaluate(dec){
   if(!this.tk.length)return;
-  try{const st=this.split();
-   if(st.length>1){let i=this.stmt==null?0:this.stmt+1;if(i>=st.length)i=0;this.stmt=i;if(st[i].some(t=>t==='='))throw SE();this.res=this.run(st[i],dec);this.note='';if(i<st.length-1){this.res.disp=true}}
-   else{if(this.tk.includes('='))throw SE(this.tk.indexOf('='));this.res=this.run(this.tk,dec);this.stmt=null}
-   const H=S.hist;if(!H.length||H[H.length-1].join('|')!==this.tk.join('|'))H.push(this.tk.slice());if(H.length>40)H.shift();this.hi=-1;this.note='';save()}
-  catch(e){this.err=e instanceof CalcErr?e:(console.error(e),ME());this.stmt=null}}
+  let off=0;try{const st=this.split(),par=[];
+   if(st.length>1){let i=this.stmt==null?0:this.stmt+1;if(i>=st.length)i=0;this.stmt=i;for(let j=0;j<i;j++)off+=st[j].length+1;if(st[i].some(t=>t==='='))throw SE();this.res=this.run(st[i],dec,par);this.note='';if(i<st.length-1){this.res.disp=true}}
+   else{if(this.tk.includes('='))throw SE(this.tk.indexOf('='));this.res=this.run(this.tk,dec,par);this.stmt=null}
+   for(const[a,b]of par.sort((x,y)=>y[0]-x[0])){this.tk.splice(off+b,0,')');this.tk.splice(off+a,0,'(')}
+   const H=S.hist;if(!H.length||H[H.length-1].join('|')!==this.tk.join('|'))H.push(this.tk.slice());if(H.length>40)H.shift();this.hi=-1;this.note='';save();if(this.res.kind==='mat')push(matEd('Ans'));else if(this.res.kind==='vec')push(vctEd('Ans'))}
+  catch(e){if(e instanceof CalcErr&&e.pos!=null&&off)e=new CalcErr(e.t,e.pos+off);this.err=e instanceof CalcErr?e:(console.error(e),ME());this.stmt=null}}
  histNav(k){if(this.tk.length&&!this.res)return;const H=S.hist;if(!H.length)return;
-  if(k==='UP')this.hi=this.hi<0?H.length-1:Math.max(0,this.hi-1);else{if(this.hi<0)return;this.hi++;if(this.hi>=H.length){this.hi=-1;this.tk=[];this.cur=0;this.res=null;return}}
-  this.tk=H[this.hi].slice();this.cur=this.tk.length;try{const st=this.split();const tk=st[st.length-1];const ast=parse(tk.filter(t=>t!=='▸r∠θ'&&t!=='▸a+bi'));this.res=new Result(evalTop(ast),{noExact:noExact(ast)})}catch(e){this.res=new Result(0);this.res.html=()=>''}}
+  if(k==='UP')this.hi=this.hi<0?Math.max(0,H.length-(this.res?2:1)):Math.max(0,this.hi-1);else{if(this.hi<0)return;this.hi++;if(this.hi>=H.length){this.hi=-1;this.tk=[];this.cur=0;this.res=null;return}}
+  this.tk=H[this.hi].slice();this.cur=this.tk.length;try{const st=this.split();const tk=st[st.length-1];const ast=parse(tk.filter(t=>t!=='▸r∠θ'&&t!=='▸a+bi'));const v=evalTop(ast),ne=noExact(ast);let ex=S.mode!=='base'&&!ne?sx(ast):null;if(ex&&(typeof v!=='number'||Math.abs(sxNum(ex)-v)>1e-9*Math.max(1,Math.abs(v))))ex=null;this.res=new Result(v,{noExact:ne,ex})}catch(e){this.res=new Result(0);this.res.html=()=>''}}
  store(vn){if(!this.res){this.evaluate(false);if(this.err||!this.res)return}const v=this.res.v;if(!(typeof v==='number'||isC(v)))return;S.vars[vn]=v;this.note=' →'+(vn==='X'?'<i>x</i>':vn==='Y'?'<i>y</i>':vn);save()}
  mplus(s){if(!this.res){this.evaluate(false);if(this.err||!this.res)return}const v=this.res.v;if(!(typeof v==='number'||isC(v)))return;S.vars.M=s>0?add(S.vars.M,v):sub(S.vars.M,v);this.note=s>0?' M+':' M−';save()}
  calc(){
@@ -708,17 +834,18 @@ class Menu{
 
 class Form{
  constructor(title,fields,onExec){this.title=title;this.f=fields;this.sel=0;this.ed=null;this.top=0;this.onExec=onExec;this.flash=null}
- insertTok(t){if(!this.ed)this.ed=new Ed([]);this.ed.ins(t)}
+ insertTok(t){if(!this.ed)this.ed=new Ed([],this.f[this.sel].cx);this.ed.ins(t)}
  val(fd){if(fd.opts)return fd.opts[fd.get()];const v=fd.get();if(v==null)return'';if(isC(v))return fmtVal(v,'dec');return fmtDec(v)}
- render(){if(this.flash)return errH(this.flash);const VR=this.title?5:6;
+ render(){if(this.flash)return errH(this.flash);const VR=(this.title?5:6)-(this.title.includes('class="')?1:0);
   if(this.sel<this.top)this.top=this.sel;if(this.sel>=this.top+VR)this.top=this.sel-VR+1;
   let h=this.title?`<div class="hd">${this.title}</div>`:'';
-  for(let i=this.top;i<Math.min(this.f.length,this.top+VR);i++){const fd=this.f[i],s=i===this.sel;h+=`<div class="fl${s?' sel':''}"><span class="fk">${fd.l}${fd.opts?'':' ='}</span><span class="fv">${s&&this.ed?this.ed.html():this.val(fd)}</span></div>`}
+  for(let i=this.top;i<Math.min(this.f.length,this.top+VR);i++){const fd=this.f[i],s=i===this.sel;h+=`<div class="fl${s?' sel':''}"><span class="fk">${fd.l}${fd.opts?'':this.colon?' :':' ='}</span><span class="fv">${s&&this.ed?this.ed.html():this.val(fd)}</span></div>`}
   if(this.f.length>VR)h+=`<div class="scr">${this.top>0?'▲':''}<br>${this.top+VR<this.f.length?'▼':''}</div>`;return h}
  key(k){
   if(this.flash){this.flash=null;if(k==='AC')this.ed=null;return}
   const fd=this.f[this.sel];
   if(this.ed){
+   if((k==='UP'||k==='DOWN')&&this.ed.vert(k))return;
    if(k==='EQ'||k==='UP'||k==='DOWN'){if(this.ed.tk.length){try{fd.set(fd.cx?evalScalar(this.ed.tk):evalReal(this.ed.tk))}catch(e){this.flash=e instanceof CalcErr?e.t:'Math ERROR';return}}this.ed=null;
     if(k==='UP')this.sel=Math.max(0,this.sel-1);else this.next(k==='EQ');return}
    if(k==='AC'){this.ed=null;return}if(menuKeys(k))return;this.ed.edKey(k);return}
@@ -727,14 +854,14 @@ class Form{
   if(k==='AC'){pop();return}
   if(fd.opts){const n=fd.opts.length;if(k==='LEFT'||k==='RIGHT')fd.set((fd.get()+(k==='LEFT'?n-1:1))%n);else if(/^[1-9]$/.test(k)&&+k<=n)fd.set(+k-1);return}
   if(menuKeys(k))return;
-  if(keyTok(k)){this.ed=new Ed([]);this.ed.edKey(k)}}
+  if(keyTok(k)){this.ed=new Ed([],fd.cx);this.ed.edKey(k)}}
  next(exec){if(this.solve){if(this.sel<this.f.length-1)this.sel++;return}if(this.sel<this.f.length-1)this.sel++;else if(exec&&this.onExec)this.exec()}
  exec(){try{this.onExec()}catch(e){if(e instanceof CalcErr)this.flash=e.t;else throw e}}}
 
 class Grid{
  constructor(c){this.c=c;this.r=0;this.col=0;this.top=0;this.left=0;this.ed=null;this.flash=null}
  heads(){return typeof this.c.heads==='function'?this.c.heads():this.c.heads}
- insertTok(t){if(this.c.ro&&!(this.c.roEdit&&this.c.roEdit(this.r,this.col)))return;if(!this.ed)this.ed=new Ed(this.c.editInit?this.c.editInit(this.r,this.col):[]);this.ed.ins(t)}
+ insertTok(t){if(this.c.ro&&!(this.c.roEdit&&this.c.roEdit(this.r,this.col)))return;if(!this.ed)this.ed=new Ed(this.c.editInit?this.c.editInit(this.r,this.col):[],this.c.raw);this.ed.ins(t)}
  move(dr,dc){const R=this.c.rows(),Cn=this.c.cols();this.r=Math.max(0,Math.min(R-1,this.r+dr));this.col=Math.max(0,Math.min(Cn-1,this.col+dc))}
  adv(){if(this.c.adv==='right'){if(this.col<this.c.cols()-1)this.col++;else if(this.r<this.c.rows()-1){this.col=0;this.r++}}else this.move(1,0)}
  wrap(f){try{f()}catch(e){if(e instanceof CalcErr)this.flash=e.t;else throw e}}
@@ -742,6 +869,7 @@ class Grid{
  key(k){
   if(this.flash){this.flash=null;if(k==='AC')this.ed=null;return}
   if(this.ed){
+   if((k==='UP'||k==='DOWN')&&this.ed.vert(k))return;
    if(k==='EQ'||k==='UP'||k==='DOWN'){if(!this.ed.tk.length&&!this.c.raw){this.ed=null;return}
     try{this.c.set(this.r,this.col,this.c.raw?this.ed.tk.slice():evalReal(this.ed.tk))}catch(e){this.flash=e instanceof CalcErr?e.t:'Math ERROR';return}
     this.ed=null;if(k==='EQ')this.adv();else this.move(k==='UP'?-1:1,0);return}
@@ -749,6 +877,7 @@ class Grid{
    if(k==='OPTN'&&this.c.edOPTN){this.c.edOPTN(this);return}
    if(menuKeys(k))return;this.ed.edKey(k);return}
   if(S.sto&&this.c.onSTO){S.sto=false;const vn=STOKEY[k.replace(/^A_/,'')];if(vn)this.c.onSTO(this,vn);return}
+  if(this.c.onOp&&['ADD','SUB','MUL','DIV','INV','SQ','S_SQ'].includes(k)){pop();top().key(k);return}
   switch(k){
    case 'UP':return this.move(-1,0);case 'DOWN':return this.move(1,0);case 'LEFT':return this.move(0,-1);case 'RIGHT':return this.move(0,1);
    case 'AC':if(this.c.onAC)return this.wrap(()=>this.c.onAC(this));return pop();
@@ -759,32 +888,34 @@ class Grid{
    case 'S_STO':if(this.canEdit())push(rclScreen());return}
   if(!this.canEdit())return;
   if(menuKeys(k))return;
-  if(keyTok(k)){this.ed=new Ed([]);this.ed.edKey(k)}}
+  if(keyTok(k)){this.ed=new Ed([],this.c.raw);this.ed.edKey(k)}}
  render(){
   if(this.flash)return errH(this.flash);
   const R=this.c.rows(),Cn=this.c.cols(),VR=this.c.vr||4,VC=Math.min(Cn,this.c.vc||4),hd=this.heads();
   if(this.r<this.top)this.top=this.r;if(this.r>=this.top+VR)this.top=this.r-VR+1;if(this.col<this.left)this.left=this.col;if(this.col>=this.left+VC)this.left=this.col-VC+1;
   let h=this.c.title?`<div class="hd">${this.c.title}</div>`:'';
-  h+='<table class="grid"><tr><th class="rn"></th>';for(let c=this.left;c<this.left+VC;c++)h+=`<th>${hd?hd[c]:c+1}</th>`;h+='</tr>';
+  if(this.c.tpl)h+=this.c.tpl(this);else{h+='<table class="grid"><tr><th class="rn"></th>';for(let c=this.left;c<this.left+VC;c++)h+=`<th>${hd?hd[c]:c+1}</th>`;h+='</tr>';
   for(let r=this.top;r<Math.min(R,this.top+VR);r++){h+=`<tr><th class="rn">${r+1}</th>`;for(let c=this.left;c<this.left+VC;c++){const v=this.c.get(r,c);const ps=this.c.paste&&this.c.paste(r,c);h+=`<td class="${r===this.r&&c===this.col?'sel':''}${ps?' ps':''}">${v==null?'':fmtShort(v)}</td>`}h+='</tr>'}
-  h+='</table>';
+  h+='</table>'}
   const cv=this.c.show?this.c.show(this.r,this.col):this.c.get(this.r,this.col);
   h+=`<div class="gb${this.ed?' ed':''}">${this.ed?this.ed.html():(cv==null?'':typeof cv==='string'?cv:fmtDec(cv))}</div>`;return h}}
 
 class ResList{
  constructor(title,lines,o={}){this.title=title;this.lines=lines;this.o=o;this.top=0}
  render(){const VR=this.title?4:5;let h=this.title?`<div class="hd">${this.title}</div>`:'';
-  for(let i=this.top;i<Math.min(this.lines.length,this.top+VR);i++){const[l,v]=this.lines[i];h+=`<div class="rl"><span class="rk">${l}</span><span class="rv">${v}</span></div>`}
+  for(let i=this.top;i<Math.min(this.lines.length,this.top+VR);i++){const[l,v]=this.lines[i];h+=`<div class="rl${this.o.left?' lf':''}${this.o.flow?' nl':''}"><span class="rk">${l}</span><span class="rv">${this.dec&&this.lines[i][2]!=null?fmtVal(this.lines[i][2],'dec'):v}</span></div>`}
   if(this.lines.length>VR)h+=`<div class="scr">${this.top>0?'▲':''}<br>${this.top+VR<this.lines.length?'▼':''}</div>`;return h}
  key(k){const VR=this.title?4:5;
   if(k==='UP'){this.top=Math.max(0,this.top-1);return}if(k==='DOWN'){this.top=Math.max(0,Math.min(this.lines.length-VR,this.top+1));return}
+  if(k==='SD'){this.dec=!this.dec;return}
   if(k==='EQ'&&this.o.onEQ)return this.o.onEQ();if(k==='CALC'&&this.o.onCALC)return this.o.onCALC();
   if(k==='AC'){if(this.o.onAC)return this.o.onAC();return pop()}}}
 class Step{ // one solution at a time (Equation mode), STO-able
  constructor(title,lines,o={}){this.title=title;this.lines=lines;this.i=0;this.o=o}
- render(){const[l,v]=this.lines[this.i];return`<div class="hd">${this.title}</div><div class="rl" style="margin-top:auto"><span class="rk">${l}</span><span class="rv" style="font-size:28px">${v}</span></div>`}
+ render(){let[l,v,x]=this.lines[this.i];if(this.alt&&x!=null)v=S.set.io[1]==='D'?fmtVal(x,'exact'):fmtVal(x,'dec');return`<div class="hd">${this.title}</div><div class="rl" style="margin-top:auto"><span class="rk">${l}</span><span class="rv" style="font-size:28px">${v}</span></div>`}
  key(k){if(S.sto){S.sto=false;const vn=STOKEY[k.replace(/^A_/,'')];const val=this.lines[this.i][2];if(vn&&val!=null){S.vars[vn]=val;save()}return}
-  if(k==='STO'){S.sto=true;return}
+  if(k==='STO'){S.sto=true;return}if(k==='SD'){this.alt=!this.alt;return}
+  if(k==='EQ'||k==='DOWN'||k==='UP')this.alt=false;
   if(k==='EQ'||k==='DOWN'){if(this.i<this.lines.length-1)this.i++;else if(k==='EQ')pop();return}
   if(k==='UP'){this.i=Math.max(0,this.i-1);return}if(k==='AC')pop()}}
 class Msg{constructor(h){this.h=h}render(){return this.h.startsWith('<')?this.h:`<div class="box">${this.h}</div>`}key(){pop()}}
@@ -816,7 +947,7 @@ const MODES=[['calc','Calculate','+−×÷'],['cmplx','Complex','<i>i</i>'],['ba
 function modeMenu(){return new Menu('',MODES.map(([id,l,ic])=>({l,ic,act:()=>{S.mode=id;S.hist=[];if(id!=='sheet')S.sheet={};if(id!=='stat')S.stat={type:0,rows:[]};save();home()}})),{grid:true,sel:Math.max(0,MODES.findIndex(m=>m[0]===S.mode))})}
 function setupMenu(){const st=S.set;const pick=(opts,key,after)=>()=>push(new Menu('',opts.map(([l,v])=>({l,on:st[key]===v,act:()=>{st[key]=v;if(after)after();save()}}))));
  return new Menu('',[
-  {l:'Input/Output',act:pick([['LineI/MathO','LM'],['LineI/LineO','LL'],['LineI/DecimalO','LD']],'io',()=>{S.hist=[]})},
+  {l:'Input/Output',act:pick([['MathI/MathO','MM'],['MathI/DecimalO','MD'],['LineI/LineO','LL'],['LineI/DecimalO','LD']],'io',()=>{S.hist=[];S.ins=true;cleanTbl()})},
   {l:'Angle Unit',act:pick([['Degree','D'],['Radian','R'],['Gradian','G']],'angle')},
   {l:'Number Format',act:()=>push(new Menu('',[{l:'Fix',on:st.fmt==='Fix',act:()=>push(digitPick('Fix 0~9?',d=>{st.fmt='Fix';st.fmtN=d}))},{l:'Sci',on:st.fmt==='Sci',act:()=>push(digitPick('Sci 0~9?',d=>{st.fmt='Sci';st.fmtN=d||10}))},{l:'Norm',on:st.fmt==='Norm',act:()=>push(digitPick('Norm 1~2?',d=>{if(d!==1&&d!==2)return false;st.fmt='Norm';st.fmtN=d}))}]))},
   {l:'Engineer Symbol',act:pick([['On',true],['Off',false]],'engSym')},
@@ -839,11 +970,12 @@ function matMenu(edit){return new Menu('',['A','B','C','D'].map(n=>({l:'Mat'+n+(
  if(edit){if(!S.mats[n]){push(new Msg('<div class="box"><b>Dimension ERROR</b>[AC] :Cancel</div>'));return}push(matEd(n));return}
  push(new Menu('Mat'+n+' Number of Rows?',[1,2,3,4].map(r=>({l:r+' row'+(r>1?'s':''),act:()=>push(new Menu('Number of Columns?',[1,2,3,4].map(c=>({l:c+' column'+(c>1?'s':''),act:()=>{S.mats[n]=zeros(r,c);save();push(matEd(n))}})),{vals:[1,2,3,4]}))})),{vals:[1,2,3,4]}))}})))}
 const copyTo=(g,vn,kind,data)=>{const t={A:'A',B:'B',C:'C',D:'D'}[vn];if(!t)return;if(kind==='m'){S.mats[t]=data.map(r=>r.slice());pop();push(matEd(t))}else{S.vcts[t]=data.slice();pop();push(vctEd(t))}save()};
-function matEd(n){const M=()=>n==='Ans'?S.matAns:S.mats[n];return new Grid({title:'Mat'+n,rows:()=>M().length,cols:()=>M()[0].length,get:(r,c)=>M()[r][c],set:(r,c,v)=>{M()[r][c]=v;save()},adv:'right',ro:n==='Ans',onSTO:(g,vn)=>copyTo(g,vn,'m',M())})}
+const ansOps=n=>n!=='Ans'?{}:{onOp:true,onAC:()=>{pop();top().key('AC')},onOPTN:()=>{pop();top().key('OPTN')}};
+function matEd(n){const M=()=>n==='Ans'?S.matAns:S.mats[n];return new Grid({title:'Mat'+n,rows:()=>M().length,cols:()=>M()[0].length,get:(r,c)=>M()[r][c],set:(r,c,v)=>{M()[r][c]=v;save()},adv:'right',ro:n==='Ans',...ansOps(n),onSTO:(g,vn)=>copyTo(g,vn,'m',M())})}
 function vctMenu(edit){return new Menu('',['A','B','C','D'].map(n=>({l:'Vct'+n+(S.vcts[n]?`<span style="margin-left:auto">${S.vcts[n].length}</span>`:''),act:()=>{
  if(edit){if(!S.vcts[n]){push(new Msg('<div class="box"><b>Dimension ERROR</b>[AC] :Cancel</div>'));return}push(vctEd(n));return}
  push(new Menu('Vct'+n+' Dimension?',[2,3].map(d=>({l:d+' dimensions',act:()=>{S.vcts[n]=Array(d).fill(0);save();push(vctEd(n))}})),{vals:[2,3]}))}})))}
-function vctEd(n){const V=()=>n==='Ans'?S.vctAns:S.vcts[n];return new Grid({title:'Vct'+n,vr:1,rows:()=>1,cols:()=>V().length,get:(r,c)=>V()[c],set:(r,c,v)=>{V()[c]=v;save()},adv:'right',ro:n==='Ans',onSTO:(g,vn)=>copyTo(g,vn,'v',V())})}
+function vctEd(n){const V=()=>n==='Ans'?S.vctAns:S.vcts[n];return new Grid({title:'Vct'+n,vr:1,rows:()=>1,cols:()=>V().length,get:(r,c)=>V()[c],set:(r,c,v)=>{V()[c]=v;save()},adv:'right',ro:n==='Ans',...ansOps(n),onSTO:(g,vn)=>copyTo(g,vn,'v',V())})}
 
 /* statistics UI */
 function statTypeMenu(){return new Menu('',STYPES.map((l,i)=>({l,on:S.stat.type===i,act:()=>{const was=S.stat.type;S.stat.type=i;if((was===0)!==(i===0))S.stat.rows=[];const t=top();if(!(t instanceof Grid&&t.c.stat))push(statEd())}})),{sel:S.stat.type})}
@@ -857,8 +989,8 @@ function statEd(){const st=S.stat;return new Grid({stat:true,vc:3,heads:()=>stat
  onOPTN:g=>push(new Menu('',[{l:'Select Type',act:()=>push(statTypeMenu())},{l:'Editor',act:()=>push(new Menu('',[{l:'Insert Row',act:()=>{if(g.r<st.rows.length)st.rows.splice(g.r,0,{x:0,y:0,f:1})}},{l:'Delete All',act:()=>{st.rows=[];g.r=0}}]))},{l:S.stat.type?'2-Variable Calc':'1-Variable Calc',act:statRes1},...(S.stat.type?[{l:'Regression Calc',act:statResReg}]:[])]))})}
 function statWrap(f){try{f()}catch(e){push(new Msg(errH(e instanceof CalcErr?e.t:'Math ERROR')))}}
 function statRes1(){statWrap(()=>{const o=statCalc(),two=S.stat.type>0;const keys=['x̄','Σx','Σx²','σ²x','σx','s²x','sx','n'].concat(two?['ȳ','Σy','Σy²','σ²y','σy','s²y','sy','Σxy','Σx³','Σx²y','Σx⁴','minX','maxX','minY','maxY']:['minX','Q1','Med','Q3','maxX']);
- push(new ResList(two?'2-Variable':'1-Variable',keys.map(k=>[(SVN[k]||k.replace('²','<sup>2</sup>').replace('³','<sup>3</sup>').replace('⁴','<sup>4</sup>'))+' =',isFinite(o[k])?fmtDec(o[k]):'ERROR'])))})}
-function statResReg(){statWrap(()=>{const o=statCalc(),T=S.stat.type;const keys=T===2?['a','b','c']:['a','b','r'];push(new ResList(STYPES[T],keys.map(k=>[k+' =',isFinite(o[k])?fmtDec(o[k]):'ERROR'])))})}
+ push(new ResList(two?'2-Variable':'1-Variable',keys.map(k=>[(SVN[k]||k.replace('²','<sup>2</sup>').replace('³','<sup>3</sup>').replace('⁴','<sup>4</sup>'))+' =',isFinite(o[k])?fmtDec(o[k]):'ERROR']),{left:true}))})}
+function statResReg(){statWrap(()=>{const o=statCalc(),T=S.stat.type;const keys=T===2?['a','b','c']:['a','b','r'];push(new ResList(STYPES[T],keys.map(k=>[k+' =',isFinite(o[k])?fmtDec(o[k]):'ERROR']),{left:true}))})}
 function statOptn(){const two=S.stat.type>0,T=S.stat.type;const sv=l=>l.map(k=>[SVN[k]||k.replace('²','<sup>2</sup>').replace('³','<sup>3</sup>').replace('⁴','<sup>4</sup>'),'§'+k]);
  const it=[{l:'Summation',act:subm('',sv(two?['Σx','Σx²','Σy','Σy²','Σxy','Σx³','Σx²y','Σx⁴']:['Σx','Σx²']))},
   {l:'Variable',act:subm('',sv(two?['n','x̄','σ²x','σx','s²x','sx','ȳ','σ²y','σy','s²y','sy']:['n','x̄','σ²x','σx','s²x','sx']))},
@@ -873,43 +1005,53 @@ const DL={x:'<i>x</i>',s:'σ',m:'μ',lo:'Lower',hi:'Upper',area:'Area',N:'N',p:'
 const DT=[['Normal PD',['x','s','m'],v=>['p',normPD(v.x,v.s,v.m)]],['Normal CD',['lo','hi','s','m'],v=>['P',normCD(v.lo,v.hi,v.s,v.m)]],['Inverse Normal',['area','s','m'],v=>{if(!(v.s>0)||v.area<0||v.area>1)throw ME();return['<i>x</i>Inv',v.m+v.s*invPhi(v.area)]}],
  ['Binomial PD',['x','N','p'],v=>['P',binPD(v.x,v.N,v.p)],true],['Binomial CD',['x','N','p'],v=>['P',binCD(v.x,v.N,v.p)],true],['Poisson PD',['x','lam'],v=>['P',poiPD(v.x,v.lam)],true],['Poisson CD',['x','lam'],v=>['P',poiCD(v.x,v.lam)],true]];
 function distMenu(){return new Menu('',DT.map(([t,ks,f,lst])=>({l:t,act:()=>{if(lst)push(new Menu(t,[{l:'List',act:()=>push(distList(t,ks,f))},{l:'Variable',act:()=>push(distForm(t,ks,f))}]));else push(distForm(t,ks,f))}})),{keep:true})}
-function distForm(t,ks,f){const dv=S.dv;return new Form(t,ks.map(k=>({l:DL[k],get:()=>dv[k],set:v=>{dv[k]=v;save()}})),()=>{const[l,r]=f(dv);S.ans=r;push(new ResList(t,[[l+'=',fmtDec(r)]],{onEQ:()=>pop()}))})}
+function distForm(t,ks,f){const dv=S.dv;return colon(new Form(t,ks.map(k=>({l:DL[k],get:()=>dv[k],set:v=>{dv[k]=v;save()}})),()=>{const[l,r]=f(dv);S.ans=r;push(new ResList(t,[[l+'=',fmtDec(r)]],{onEQ:()=>pop()}))}))}
 function distList(t,ks,f){const L=S.dlist;let res=null;const g=new Grid({title:t,vc:2,heads:()=>['<i>x</i>','P'],rows:()=>Math.min(L.length+1,45),cols:()=>res?2:1,
  get:(r,c)=>c===0?(L[r]==null?null:L[r]):(res&&res[r]!==undefined?res[r]:null),set:(r,c,v)=>{if(c)return;L[r]=v;res=null},adv:'down',
  onDEL:g=>{if(g.r<L.length){L.splice(g.r,1);res=null}},
- onEQ:()=>{if(!L.length)throw ME();const rest=ks.filter(k=>k!=='x');const dv=S.dv;push(new Form(t,rest.map(k=>({l:DL[k],get:()=>dv[k],set:v=>{dv[k]=v;save()}})),()=>{pop();res=L.map(x=>{try{return f(Object.assign({},dv,{x}))[1]}catch(e){return'ERROR'}});g.col=1;g.r=0;g.top=0}))}});return g}
+ onEQ:()=>{if(!L.length)throw ME();const rest=ks.filter(k=>k!=='x');const dv=S.dv;push(colon(new Form(t,rest.map(k=>({l:DL[k],get:()=>dv[k],set:v=>{dv[k]=v;save()}})),()=>{pop();res=L.map(x=>{try{return f(Object.assign({},dv,{x}))[1]}catch(e){return'ERROR'}});g.col=1;g.r=0;g.top=0})))}});return g}
 
 /* table */
 class TableF extends Ed{
  constructor(g){super((g?S.tbl.g:S.tbl.f).slice());this.g=g;this.flash=null}
  insertTok(t){this.ins(t)}
- render(){if(this.flash)return errH(this.flash);return`<div class="inp${S.ins?'':' ow'}">${this.g?'g':'f'}(<i>x</i>)=${this.html()}</div>`}
+ render(){if(this.flash)return errH(this.flash);return`<div class="inp${this.math()?' mt':S.ins?'':' ow'}">${this.g?'g':'f'}(<i>x</i>)=${this.html()}</div>`}
  key(k){if(this.flash){this.flash=null;return}
   if(k==='EQ'){if(this.tk.length){try{parse(this.tk)}catch(e){this.flash=e.t;return}}else if(!this.g){this.flash='Syntax ERROR';return}
    if(this.g)S.tbl.g=this.tk.slice();else S.tbl.f=this.tk.slice();save();
    if(!this.g&&S.set.tableG)push(new TableF(true));else push(tableRange());return}
-  if(k==='AC'){this.tk=[];this.cur=0;return}if(k==='UP'||k==='DOWN')return;if(menuKeys(k))return;this.edKey(k)}}
-function tableRange(){const t=S.tbl;return new Form('Table Range',[{l:'Start',get:()=>t.start,set:v=>t.start=v},{l:'End',get:()=>t.end,set:v=>t.end=v},{l:'Step',get:()=>t.step,set:v=>t.step=v}],()=>{
+  if(k==='AC'){this.tk=[];this.cur=0;return}if(k==='UP'||k==='DOWN'){this.vert(k);return}if(menuKeys(k))return;this.edKey(k)}}
+function tableRange(){const t=S.tbl;return colon(new Form('Table Range',[{l:'Start',get:()=>t.start,set:v=>t.start=v},{l:'End',get:()=>t.end,set:v=>t.end=v},{l:'Step',get:()=>t.step,set:v=>t.step=v}],()=>{
  const fA=parse(S.tbl.f),gA=S.set.tableG&&S.tbl.g.length?parse(S.tbl.g):null;const{start,end,step}=t;if(step===0||!isFinite(step))throw new CalcErr('Range ERROR');
  const n=Math.floor((end-start)/step+1e-9)+1,max=gA?30:45;if(n<1||n>max)throw new CalcErr('Range ERROR');
  const calc=(a,x)=>{try{S.vars.X=x;return finalize(real(ev(a,{X:x})))}catch(e){return'ERROR'}};
  const rows=[];for(let i=0;i<n;i++){const x=+(start+i*step).toPrecision(12);rows.push([x,calc(fA,x),gA?calc(gA,x):null])}save();
  push(new Grid({vc:3,heads:()=>gA?['<i>x</i>','f(x)','g(x)']:['<i>x</i>','f(x)'],rows:()=>rows.length,cols:()=>gA?3:2,get:(r,c)=>rows[r][c],ro:true,roEdit:(r,c)=>c===0,
-  set:(r,c,v)=>{rows[r]=[v,calc(fA,v),gA?calc(gA,v):null]},adv:'down',onAC:()=>{while(!(top() instanceof TableF)||top().g)stack.pop()}}))})}
+  set:(r,c,v)=>{rows[r]=[v,calc(fA,v),gA?calc(gA,v):null]},adv:'down',onAC:()=>{while(!(top() instanceof TableF)||top().g)stack.pop()}}))}))}
+function colon(f){f.colon=true;return f}
 
 /* equation / inequality / ratio */
 const PL={2:'a<i>x</i><sup>2</sup>+b<i>x</i>+c',3:'a<i>x</i><sup>3</sup>+b<i>x</i><sup>2</sup>+c<i>x</i>+d',4:'a<i>x</i><sup>4</sup>+b<i>x</i><sup>3</sup>+c<i>x</i><sup>2</sup>+d<i>x</i>+e'};
 const LET='abcde';
+const XP=['','<i>x</i>','<i>x</i><sup>2</sup>','<i>x</i><sup>3</sup>','<i>x</i><sup>4</sup>'];
+const cfH=(g,r,c,v,first)=>{const sel=g.r===r&&g.col===c;return(first?(v<0?'−':''):(v<0?'−':'+'))+`<b class="cf${sel?' sel':''}">${fmtShort(Math.abs(v))}</b>`};
+const polyTpl=(c,tail)=>g=>'<div class="tpl"><span class="tl">'+c.map((v,i)=>`<span class="nb">${cfH(g,0,i,v,i===0)}${XP[c.length-1-i]}</span>`).join('')+tail+'</span></div>';
+const simulTpl=(M,n)=>g=>'<div class="tpl"><table class="sim">'+M.map((r,i)=>'<tr>'+r.map((v,j)=>`<td>${j<n?cfH(g,i,j,v,j===0)+'<i>'+'xyzt'[j]+'</i>':'='+(v<0?'−':'')+cfH(g,i,j,Math.abs(v),true)}</td>`).join('')+'</tr>').join('')+'</table></div>';
+/* pair up irrational roots whose sum and product are rational, so they print as (p±q√m)/r */
+function rootHTML(rs){const o=rs.map(r=>fmtAuto(r));if(S.set.io!=='MM')return o;const un=r=>isC(r)||(!Number.isInteger(r)&&!rat(r,9999)),done=rs.map(()=>false);
+ for(let i=0;i<rs.length;i++)for(let j=i+1;j<rs.length;j++){if(done[i]||done[j]||!un(rs[i])||!un(rs[j])||isC(rs[i])!==isC(rs[j]))continue;const s=add(rs[i],rs[j]),p=mul(rs[i],rs[j]);if(isC(s)||isC(p))continue;
+  const z=v=>Math.abs(v)<1e-11?[0,1]:rat(v,1000,1e-11),a=z(s),b=z(p);if(!a||!b)continue;const e=quadExact(1,-a[0]/a[1],b[0]/b[1]);if(!e)continue;const up=isC(rs[i])?rs[i].im>rs[j].im:rs[i]>rs[j];o[i]=e[up?0:1];o[j]=e[up?1:0];done[i]=done[j]=true}
+ return o}
 function eqnMenu(){return new Menu('',[{l:'Simul Equation',act:()=>push(new Menu('Number of Unknowns?',[2,3,4].map(n=>({l:n+' unknowns',act:()=>push(simulGrid(n))})),{keys:{'2':0,'3':1,'4':2}}))},{l:'Polynomial',act:()=>push(new Menu('Degree?',[2,3,4].map(n=>({l:PL[n],act:()=>push(polyGrid(n))})),{keys:{'2':0,'3':1,'4':2}}))}],{keep:true})}
-function simulGrid(n){const M=S.eq.s[n];return new Grid({title:'Simultaneous, '+n+' unknowns',vc:5,heads:LET.slice(0,n+1).split(''),rows:()=>n,cols:()=>n+1,get:(r,c)=>M[r][c],set:(r,c,v)=>{M[r][c]=v;save()},adv:'right',
+function simulGrid(n){const M=S.eq.s[n];return new Grid({tpl:simulTpl(M,n),title:'',vr:4,vc:5,heads:LET.slice(0,n+1).split(''),rows:()=>n,cols:()=>n+1,get:(r,c)=>M[r][c],set:(r,c,v)=>{M[r][c]=v;save()},adv:'right',
  onAC:g=>{if(M.flat().every(v=>v===0))pop();else{M.forEach(r=>r.fill(0));save()}},
  onEQ:()=>{let x;try{x=simulSolve(M)}catch(e){if(e.t==='No Solution'||e.t==='Infinite Solution'){push(new Msg(`<div class="box"><b>${e.t}</b>[AC]</div>`));return}throw e}
-  push(new Step('Simultaneous',x.map((v,i)=>['<i>'+'xyzt'[i]+'</i>=',fmtVal(v,'exact'),v])))}})}
-function polyGrid(n){const c=S.eq.p[n];return new Grid({title:PL[n]+'=0',vr:1,vc:5,heads:LET.slice(0,n+1).split(''),rows:()=>1,cols:()=>n+1,get:(r,i)=>c[i],set:(r,i,v)=>{c[i]=v;save()},adv:'right',
+  push(new Step('Simultaneous',x.map((v,i)=>['<i>'+'xyzt'[i]+'</i>=',fmtAuto(v),v])))}})}
+function polyGrid(n){const c=S.eq.p[n];return new Grid({tpl:polyTpl(c,''),title:PL[n],vr:1,vc:5,heads:LET.slice(0,n+1).split(''),rows:()=>1,cols:()=>n+1,get:(r,i)=>c[i],set:(r,i,v)=>{c[i]=v;save()},adv:'right',
  onAC:()=>{if(c.every(v=>v===0))pop();else{c.fill(0);save()}},onEQ:()=>push(new Step(PL[n]+'=0',polyLines(c)))})}
 function toInts(arr){const rs=arr.map(v=>Number.isInteger(v)?[v,1]:rat(v,1000));if(rs.some(r=>!r))return null;const L=rs.reduce((l,r)=>lcm(l,r[1]),1);if(L>1e5)return null;const o=rs.map(r=>r[0]*(L/r[1]));return o.some(v=>Math.abs(v)>1e7)?null:o}
 function sqExtract(N){let k=1,m=N;for(let f=2;f*f<=m;f++){const f2=f*f;while(m%f2===0){m/=f2;k*=f}}return[k,m]}
-function quadExact(a,b,c){if(S.set.io!=='LM')return null;const I=toInts([a,b,c]);if(!I)return null;const[A,B,Cc]=I;const D=B*B-4*A*Cc;if(D===0)return null;
+function quadExact(a,b,c){if(S.set.io!=='MM')return null;const I=toInts([a,b,c]);if(!I)return null;const[A,B,Cc]=I;const D=B*B-4*A*Cc;if(D===0)return null;
  const[k,m]=sqExtract(Math.abs(D));if(m===1&&D>0)return null;
  if(D>0){let p=-B,q=k,r=2*A;const g=gcd(gcd(Math.abs(p),q),Math.abs(r));p/=g;q/=g;r/=g;if(r<0){p=-p;r=-r}
   const mk=sg=>fracH((p?String(p).replace('-','−')+(sg>0?'+':'−'):(sg>0?'':'−'))+surd(q,m),r,false);return[mk(1),mk(-1)]}
@@ -920,26 +1062,26 @@ function polyLines(c){if(c[0]===0)throw ME();const n=c.length-1;let rs;
  if(n===2){const[a,b,cc]=c,D=b*b-4*a*cc;if(D>=0){const q=-(b+(b>=0?1:-1)*Math.sqrt(D))/2;const x1=q/a,x2=q===0?0:cc/q;rs=[x1,x2].sort((u,v)=>v-u)}else{const re=-b/(2*a),im=Math.sqrt(-D)/(2*Math.abs(a));rs=[C(re,im),C(re,-im)]}
   if(D===0)rs=[rs[0]]}
  else rs=sortRoots(polyRoots(c));
- const lines=[];const ex=n===2?quadExact(...c):null;
+ const lines=[];
  if(!S.set.eqCx&&rs.some(isC)){rs=rs.filter(r=>!isC(r));if(!rs.length)lines.push(['','No Real Roots',null])}
- rs.forEach((r,i)=>lines.push([(rs.length>1?'<i>x</i><sub>'+(i+1)+'</sub>':'<i>x</i>')+'=',ex&&rs.length===2?ex[i]:fmtVal(r,'exact'),r]));
- if(n===2){const[a,b,cc]=c;const xv=-b/(2*a),yv=cc-b*b/(4*a),w=a>0?'Minimum':'Maximum';lines.push([`<i>x</i>-Value ${w}=`,fmtVal(xv,'exact'),xv],[`<i>y</i>-Value ${w}=`,fmtVal(yv,'exact'),yv])}
+ const ex=rootHTML(rs);rs.forEach((r,i)=>lines.push([(rs.length>1?'<i>x</i><sub>'+(i+1)+'</sub>':'<i>x</i>')+'=',ex[i],r]));
+ if(n===2){const[a,b,cc]=c;const xv=-b/(2*a),yv=cc-b*b/(4*a),w=a>0?'Minimum':'Maximum';lines.push([`<i>x</i>-Value ${w}=`,fmtAuto(xv),xv],[`<i>y</i>-Value ${w}=`,fmtAuto(yv),yv])}
  return lines}
 function ineqMenu(){return new Menu('Polynomial degree?',[2,3,4].map(d=>({l:PL[d],act:()=>push(new Menu('',['&gt;','&lt;','≥','≤'].map(op=>({l:PL[d]+op+'0',act:()=>push(ineqGrid(d,op))}))))})),{keep:true,keys:{'2':0,'3':1,'4':2}})}
-function ineqGrid(d,op){const c=S.eq.i[d];return new Grid({title:PL[d]+op+'0',vr:1,vc:5,heads:LET.slice(0,d+1).split(''),rows:()=>1,cols:()=>d+1,get:(r,i)=>c[i],set:(r,i,v)=>{c[i]=v;save()},adv:'right',
- onAC:()=>{if(c.every(v=>v===0))pop();else{c.fill(0);save()}},onEQ:()=>push(new ResList(PL[d]+op+'0',ineqSolve(c,op).map(s=>['',s])))})}
+function ineqGrid(d,op){const c=S.eq.i[d];return new Grid({tpl:polyTpl(c,op+'0'),title:PL[d]+op+'0',vr:1,vc:5,heads:LET.slice(0,d+1).split(''),rows:()=>1,cols:()=>d+1,get:(r,i)=>c[i],set:(r,i,v)=>{c[i]=v;save()},adv:'right',
+ onAC:()=>{if(c.every(v=>v===0))pop();else{c.fill(0);save()}},onEQ:()=>{const a=ineqSolve(c,op);push(new ResList(PL[d]+op+'0',mathIO()?[['',a.map(h=>`<span class="nb">${h}</span>`).join(', ')]]:a.map(s=>['',s]),{flow:mathIO()}))}})}
 function ineqSolve(c,op){if(c[0]===0)throw ME();const P=x=>c.reduce((s,a)=>s*x+a,0);
  const rs=[];for(const r of polyRoots(c))if(typeof r==='number'&&!rs.some(q=>Math.abs(q-r)<1e-9*(1+Math.abs(r))))rs.push(r);rs.sort((a,b)=>a-b);
  const strict=op==='&gt;'||op==='&lt;',want=y=>(op==='&gt;'||op==='≥')?y>0:y<0;const E=[];
  for(let i=0;i<=rs.length;i++){const lo=i?rs[i-1]:-Infinity,hi=i<rs.length?rs[i]:Infinity;const mid=lo===-Infinity&&hi===Infinity?0:lo===-Infinity?hi-1-Math.abs(hi):hi===Infinity?lo+1+Math.abs(lo):(lo+hi)/2;E.push({I:true,ok:want(P(mid))});if(i<rs.length)E.push({v:rs[i],ok:!strict})}
- const f=v=>fmtVal(v,'exact'),X='<i>x</i>',out=[];let i=0;
+ const RH=rootHTML(rs),f=v=>RH[rs.indexOf(v)],X='<i>x</i>',out=[];let i=0;
  while(i<E.length){if(!E[i].ok){i++;continue}let j=i;while(j+1<E.length&&E[j+1].ok)j++;
   const L=E[i].I?(i?{v:E[i-1].v,inc:false}:null):{v:E[i].v,inc:true},R=E[j].I?(j<E.length-1?{v:E[j+1].v,inc:false}:null):{v:E[j].v,inc:true};
   if(!L&&!R)return['All Real Numbers'];if(L&&R&&i===j&&!E[i].I)out.push(X+'='+f(L.v));else out.push((L?f(L.v)+(L.inc?'≤':'&lt;'):'')+X+(R?(R.inc?'≤':'&lt;')+f(R.v):''));i=j+1}
  return out.length?out:['No Solution']}
 function ratioMenu(){return new Menu('',[['A:B=X:D',['A','B','D'],v=>v.A*v.D/v.B],['A:B=C:X',['A','B','C'],v=>v.B*v.C/v.A]].map(([l,ks,f])=>({l,act:()=>{const R=S.ratio;
- const fm=new Form(l,ks.map(k=>({l:k,get:()=>R[k],set:v=>{R[k]=v;save()}})),()=>{if(ks.some(k=>R[k]===0))throw ME();const x=f(R);S.ans=x;push(new ResList(l,[['X=',fmtVal(x,'exact')]],{onEQ:()=>pop()}))});
- const k0=fm.key.bind(fm);fm.key=k=>{if(k==='AC'&&!fm.ed&&!fm.flash){if(ks.every(q=>R[q]===1))pop();else{ks.forEach(q=>R[q]=1);save()}return}k0(k)};push(fm)}})),{keep:true})}
+ const at=ks.length===3&&ks[2]==='D'?2:3;push(new Grid({title:l,vr:1,vc:3,tpl:g=>{const h=ks.map((k,i)=>cfH(g,0,i,R[k],true));h.splice(at,0,'X');return`<div class="tpl"><span class="tl">${h[0]} : ${h[1]} = ${h[2]} : ${h[3]}</span></div>`},rows:()=>1,cols:()=>3,get:(r,c)=>R[ks[c]],set:(r,c,v)=>{R[ks[c]]=v;save()},adv:'right',
+  onAC:()=>{if(ks.every(q=>R[q]===1))pop();else{ks.forEach(q=>R[q]=1);save()}},onEQ:()=>{if(ks.some(k=>R[k]===0))throw ME();const x=f(R);S.ans=x;push(new ResList(l,[['X=',fmtAuto(x),x]],{onEQ:()=>pop()}))}}))}})),{keep:true})}
 
 /* spreadsheet */
 const cellKey=(r,c)=>'ABCDE'[c]+(r+1);
@@ -970,7 +1112,7 @@ function sheetGrid(){let paste=null;const g=new Grid({vc:4,vr:5,heads:['A','B','
  onSTO:(g,vn)=>{const v=g.c.get(g.r,g.col);if(typeof v==='number'){S.vars[vn]=v;save()}},
  edOPTN:g=>push(new Menu('',ins([['Grab','__grab'],['$','$'],['Min(','Min('],['Max(','Max('],['Mean(','Mean('],['Sum(','Sum(']]))),
  onOPTN:g=>push(new Menu('',[{l:'Fill Formula',act:()=>push(fillForm(g,true))},{l:'Fill Value',act:()=>push(fillForm(g,false))},
-  {l:'Edit Cell',act:()=>{const cl=S.sheet[cellKey(g.r,g.col)];if(!cl)return;g.ed=new Ed(cl.f?['='].concat(cl.tk.flatMap(t=>t[0]==='@'?t.slice(1).split(''):[t])):cl.tk.slice())}},
+  {l:'Edit Cell',act:()=>{const cl=S.sheet[cellKey(g.r,g.col)];if(!cl)return;g.ed=new Ed(cl.f?['='].concat(cl.tk.flatMap(t=>t[0]==='@'?t.slice(1).split(''):[t])):cl.tk.slice(),true)}},
   {l:'Free Space',act:()=>push(new Msg(`<div class="box"><b>Free Space</b>${1700-JSON.stringify(S.sheet).length} bytes</div>`))},
   {l:'Cut &amp; Paste',act:()=>{paste={r:g.r,c:g.col,copy:false}}},{l:'Copy &amp; Paste',act:()=>{paste={r:g.r,c:g.col,copy:true}}},
   {l:'Delete All',act:()=>{S.sheet={}}},{l:'Recalculate',act:()=>recalc()}]))});
@@ -979,11 +1121,11 @@ function grab(g){let r=g.r,c=g.col;const host=g;push({render(){return`<div class
  key(k){if(k==='UP')r=Math.max(0,r-1);else if(k==='DOWN')r=Math.min(44,r+1);else if(k==='LEFT')c=Math.max(0,c-1);else if(k==='RIGHT')c=Math.min(4,c+1);else if(k==='EQ'){pop();host.ed.ins('ABCDE'[c]);String(r+1).split('').forEach(d=>host.ed.ins(d))}else if(k==='AC')pop()}})}
 function fillForm(g,isF){const st={tk:[],range:cellKey(g.r,g.col)+':'+cellKey(g.r,g.col)};const fm={sel:0,ed:null,flash:null,
  render(){if(this.flash)return errH(this.flash);return`<div class="hd">${isF?'Fill Formula':'Fill Value'}</div>`+[[isF?'Form':'Value',(isF?'=':'')+(this.sel===0&&this.ed?this.ed.html():tokHTML(st.tk,-1))],['Range',this.sel===1&&this.ed?this.ed.html():st.range]].map(([l,v],i)=>`<div class="fl${i===this.sel?' sel':''}"><span class="fk">${l}</span><span class="fv">${v}</span></div>`).join('')},
- insertTok(t){if(!this.ed)this.ed=new Ed([]);this.ed.ins(t)},
+ insertTok(t){if(!this.ed)this.ed=new Ed([],true);this.ed.ins(t)},
  key(k){if(this.flash){this.flash=null;return}
   if(this.ed){if(k==='EQ'){if(this.sel===0)st.tk=this.ed.tk.slice();else st.range=this.ed.tk.join('');this.ed=null;if(this.sel===0)this.sel=1;else this.exec();return}if(k==='AC'){this.ed=null;return}this.ed.edKey(k);return}
   if(k==='UP'||k==='DOWN'){this.sel=1-this.sel;return}if(k==='AC'){pop();return}if(k==='EQ'){if(this.sel===0)this.sel=1;else this.exec();return}
-  if(keyTok(k)){this.ed=new Ed([]);this.ed.edKey(k)}},
+  if(keyTok(k)){this.ed=new Ed([],true);this.ed.edKey(k)}},
  exec(){const m=/^([A-E])(\d+):([A-E])(\d+)$/.exec(st.range);if(!m||+m[2]<1||+m[2]>45||+m[4]<1||+m[4]>45){this.flash='Range ERROR';return}
   const c0='ABCDE'.indexOf(m[1]),r0=+m[2]-1,c1='ABCDE'.indexOf(m[3]),r1=+m[4]-1;try{
   const base=refTokens(st.tk);for(let r=Math.min(r0,r1);r<=Math.max(r0,r1);r++)for(let c=Math.min(c0,c1);c<=Math.max(c0,c1);c++){const tk=shiftRefs(base,r-Math.min(r0,r1),c-Math.min(c0,c1));
@@ -996,19 +1138,27 @@ function home(){stack=[];const m=S.mode;S.sto=false;
 function statusH(){const a=[];if(S.shift)a.push('<span class="iv">S</span>');if(S.alpha)a.push('<span class="iv">A</span>');if(S.sto)a.push('<span class="iv">STO</span>');
  const M=S.vars.M;if(isC(M)||M!==0)a.push('M');if(S.set.engSym)a.push('E');
  const tag={cmplx:S.set.cplx==='a+bi'?'<i>i</i>':'∠',base:S.base==='DEC'?'Dec':S.base==='HEX'?'Hex':S.base==='BIN'?'Bin':'Oct',matrix:'MAT',vector:'VCT',stat:'STAT',dist:'DIST',sheet:'SHEET',table:'TABLE',eqn:'EQN',ineq:'INEQ',ratio:'RATIO'}[S.mode];
- a.push('<span class="sp"></span>');if(tag)a.push(tag);if(!S.ins)a.push('OVR');
+ a.push('<span class="sp"></span>');{const t=top();if(t instanceof CalcScreen&&S.hist.length&&(t.res||!t.tk.length)){const n=S.hist.length,h=t.hi<0?(t.res?n-1:n):t.hi;const u=h>0,d=t.hi>=0&&h<n-1;if(u||d)a.push((u?'▲':'')+(d?'▼':''))}}if(tag)a.push(tag);if(!S.ins)a.push('OVR');
  const t=top();if(t instanceof CalcScreen&&t.res&&t.res.disp)a.push('II');
- if(S.set.fmt!=='Norm')a.push(S.set.fmt==='Fix'?'FIX':'SCI');a.push(`<span class="bx">${S.set.angle}</span>`);if(S.set.io==='LM')a.push('Math▶');return a.join('')}
+ if(S.set.fmt!=='Norm')a.push(S.set.fmt==='Fix'?'FIX':'SCI');a.push(`<span class="bx">${S.set.angle}</span>`);if(mathIO())a.push('<span class="mth">√</span>');return a.join('')}
 function render(){let body;try{body=top().render()}catch(e){console.error(e);body=errH('Math ERROR')}
  $('#lb').innerHTML=body;$('#st').innerHTML=statusH();
  document.body.className=(S.shift?'sh ':'')+(S.alpha?'al ':'');
- const r=$('#lb .res');if(r){r.style.fontSize='';let fs=parseFloat(getComputedStyle(r).fontSize)||30;while(r.scrollWidth>r.clientWidth+1&&fs>12){fs--;r.style.fontSize=fs+'px'}}
- const inp=$('#lb .inp'),cur=$('#lb .inp .cur');if(inp){if(S.set.small)inp.style.fontSize='16px';if(cur){const t=cur.offsetTop;if(t<inp.scrollTop)inp.scrollTop=t;else if(t+cur.offsetHeight>inp.scrollTop+inp.clientHeight)inp.scrollTop=t+cur.offsetHeight-inp.clientHeight}else inp.scrollTop=0}
- const gb=$('#lb .gb .cur');if(gb){const b=gb.parentElement;b.scrollLeft=Math.max(0,gb.offsetLeft-b.clientWidth+20)}}
+ const shrink=(e,min,over)=>{if(!e)return;let fs=parseFloat(getComputedStyle(e).fontSize)||24;while(over()&&fs>min){fs--;e.style.fontSize=fs+'px'}};
+ const lb=$('#lb'),r=$('#lb .res'),inp=$('#lb .inp'),cur=$('#lb .inp .cur');
+ shrink(r,13,()=>r.scrollWidth>r.clientWidth+1);
+ for(const e of document.querySelectorAll('#lb .tl,#lb .sim'))shrink(e,11,()=>e.getBoundingClientRect().width>lb.clientWidth-2);
+ for(const e of document.querySelectorAll('#lb .rl .rv,#lb .hd'))shrink(e,11,()=>e.scrollWidth>e.clientWidth+1);
+ if(inp){if(S.set.small&&!mathIO())inp.style.fontSize='17px';
+  if(inp.classList.contains('mt')){const room=lb.clientHeight-(r?r.offsetHeight:$('#lb .resm')?$('#lb .resm').offsetHeight:0);shrink(inp,15,()=>inp.scrollHeight>room);
+   if(cur){const a=cur.getBoundingClientRect(),b=inp.getBoundingClientRect();if(a.right>b.right-14)inp.scrollLeft+=a.right-b.right+14;else if(a.left<b.left+14)inp.scrollLeft-=b.left+14-a.left}
+   if(inp.scrollLeft>1)lb.insertAdjacentHTML('beforeend','<span class="mk l">◂</span>');if(inp.scrollLeft+inp.clientWidth<inp.scrollWidth-1)lb.insertAdjacentHTML('beforeend','<span class="mk r">▸</span>')}
+  else if(cur){const t=cur.offsetTop;if(t<inp.scrollTop)inp.scrollTop=t;else if(t+cur.offsetHeight>inp.scrollTop+inp.clientHeight)inp.scrollTop=t+cur.offsetHeight-inp.clientHeight}else inp.scrollTop=0}
+ for(const q of['.gb.ed','.fl .fv']){const e=$('#lb '+q+' .cur');if(e){const b=e.closest(q.split(' ').pop().replace('.gb.ed','.gb')),x=e.getBoundingClientRect(),y=b.getBoundingClientRect();if(x.right>y.right-4)b.scrollLeft+=x.right-y.right+8}}}
 function press(id){
  if(id==='SHIFT'){S.shift=!S.shift;S.alpha=false;return render()}
  if(id==='ALPHA'){S.alpha=!S.alpha;S.shift=false;return render()}
- let k=id;const arrow=['UP','DOWN','LEFT','RIGHT'].includes(id);if(!arrow){if(S.shift)k='S_'+id;else if(S.alpha)k='A_'+id}S.shift=S.alpha=false;
+ let k=id;const arrow=['UP','DOWN','LEFT','RIGHT'].includes(id);if(!arrow){if(S.shift)k='S_'+id;else if(S.alpha)k='A_'+id}else if(S.shift&&(id==='LEFT'||id==='RIGHT')){const t=top(),e=t instanceof Ed?(t.res||t.err?null:t):t.ed;if(e&&e.math())k='S_'+id}S.shift=S.alpha=false;
  try{
   if(k==='MENU'){const t=top();if(t instanceof Menu&&t.o.grid)pop();else push(modeMenu())}
   else if(k==='S_MENU')push(setupMenu());
@@ -1021,8 +1171,8 @@ function press(id){
 
 /* ================= keypad ================= */
 const KT=[{id:'SHIFT',tl:'<span class="s">SHIFT</span>',rd:1,g:'1/1'},{id:'ALPHA',tl:'<span class="a">ALPHA</span>',rd:1,g:'1/2'},{id:'MENU',tl:'MENU <span class="s">SETUP</span>',rd:1,g:'1/5'},{id:'ON',tl:'ON',rd:1,g:'1/6'},
- {id:'OPTN',l:'OPTN',s:'QR',g:'2/1'},{id:'CALC',l:'CALC',s:'SOLVE',a:'=',g:'2/2'},{id:'INT',l:'∫▫',s:'d/dx▫',a:':',g:'2/5'},{id:'X',l:'<i>x</i>',s:'Σ▫',g:'2/6'}];
-const KR=[[{id:'FRAC',l:'▫/▫',s:'▫▫/▫'},{id:'SQRT',l:'√▫',s:'∛▫'},{id:'SQ',l:'<i>x</i>²',s:'<i>x</i>³',b:'DEC'},{id:'POW',l:'<i>x</i><sup>▫</sup>',s:'<sup>▫</sup>√▫',b:'HEX'},{id:'LOG',l:'log▫▫',s:'10<sup>▫</sup>',b:'BIN'},{id:'LN',l:'ln',s:'<i>e</i><sup>▫</sup>',b:'OCT'}],
+ {id:'OPTN',l:'OPTN',s:'QR',g:'2/1'},{id:'CALC',l:'CALC',s:'SOLVE',a:'=',g:'2/2'},{id:'INT',l:'∫<i class="q"></i>',s:'<span class="kf w"><b>d</b><b>dx</b></span><i class="q"></i>',a:':',g:'2/5'},{id:'X',l:'<i>x</i>',s:'Σ<i class="q"></i>',g:'2/6'}];
+const KR=[[{id:'FRAC',l:'<span class="kf"><i class="q"></i><i class="q"></i></span>',s:'<i class="q"></i><span class="kf"><i class="q"></i><i class="q"></i></span>'},{id:'SQRT',l:'√<span class="kr"><i class="q"></i></span>',s:'<sup>3</sup>√<i class="q"></i>'},{id:'SQ',l:'<i>x</i>²',s:'<i>x</i>³',b:'DEC'},{id:'POW',l:'<i>x</i><sup><i class="q"></i></sup>',s:'<sup><i class="q"></i></sup>√<i class="q"></i>',b:'HEX'},{id:'LOG',l:'log<sub><i class="q"></i></sub><i class="q o"></i>',s:'10<sup><i class="q"></i></sup>',b:'BIN'},{id:'LN',l:'ln',s:'<i>e</i><sup><i class="q"></i></sup>',b:'OCT'}],
  [{id:'NEG',l:'(−)',s:'log',a:'A'},{id:'DMS',l:'°′″',s:'FACT',a:'B'},{id:'INV',l:'<i>x</i>⁻¹',s:'<i>x</i>!',a:'C'},{id:'SIN',l:'sin',s:'sin⁻¹',a:'D'},{id:'COS',l:'cos',s:'cos⁻¹',a:'E'},{id:'TAN',l:'tan',s:'tan⁻¹',a:'F'}],
  [{id:'STO',l:'STO',s:'RECALL'},{id:'ENG',l:'ENG',s:'←',c:'∠ <i>i</i>'},{id:'LP',l:'(',s:'Abs'},{id:'RP',l:')',s:',',a:'<i>x</i>'},{id:'SD',l:'S⇔D',s:'a<sup>b</sup>/<sub>c</sub>⇔<sup>d</sup>/<sub>c</sub>',a:'<i>y</i>'},{id:'MPLUS',l:'M+',s:'M−',a:'M'}]];
 const KN=[[{id:'7',s:'CONST'},{id:'8',s:'CONV'},{id:'9',s:'RESET'},{id:'DEL',s:'INS',a:'UNDO',bl:1},{id:'AC',s:'OFF',bl:1}],
@@ -1031,7 +1181,7 @@ const KN=[[{id:'7',s:'CONST'},{id:'8',s:'CONV'},{id:'9',s:'RESET'},{id:'DEL',s:'
  [{id:'0',s:'Rnd'},{id:'DOT',l:'•',s:'Ran#',a:'RanInt'},{id:'EXP',l:'×10<sup><i>x</i></sup>',s:'π',a:'<i>e</i>'},{id:'ANS',l:'Ans',s:'%'},{id:'EQ',l:'=',s:'≈',op:1}]];
 const lbl=k=>`<div class="lbl"><span class="s">${k.s||''}</span>${k.c?`<span class="c">${k.c}</span>`:''}${k.b?`<span class="b">${k.b}</span>`:''}<span class="a">${k.a||''}</span></div>`;
 const cell=k=>k.rd?`<div class="cell" style="grid-area:${k.g}"><div class="tlbl">${k.tl}</div><button class="k rd" data-k="${k.id}" aria-label="${k.id}"></button></div>`
- :`<div class="cell"${k.g?` style="grid-area:${k.g}"`:''}>${lbl(k)}<button class="k${k.bl?' bl':''}${k.op?' op':''}" data-k="${k.id}" aria-label="${k.id}">${k.l??k.id}</button></div>`;
+ :`<div class="cell"${k.g?` style="grid-area:${k.g}"`:''}>${lbl(k)}<button class="k${k.bl?' bl':''}${k.op?' op':''}" data-k="${k.id}" aria-label="${k.id}"><span class="kl">${k.l??k.id}</span></button></div>`;
 $('#keys').innerHTML=`<div class="topk">${KT.map(cell).join('')}<div class="dpad"><div class="dpi"><button class="d u" data-k="UP" aria-label="up">▲</button><button class="d w" data-k="DOWN" aria-label="down">▼</button><button class="d l" data-k="LEFT" aria-label="left">◀</button><button class="d r" data-k="RIGHT" aria-label="right">▶</button><span class="dc"></span></div></div></div>`
  +KR.map(r=>`<div class="row">${r.map(cell).join('')}</div>`).join('')+KN.map(r=>`<div class="row n">${r.map(cell).join('')}</div>`).join('');
 
@@ -1047,7 +1197,8 @@ addEventListener('scroll',pin,{passive:true});addEventListener('resize',pin);add
 const KB={'0':'0','1':'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7','8':'8','9':'9','.':'DOT','+':'ADD','-':'SUB','*':'MUL','/':'DIV','Enter':'EQ','=':'EQ','Backspace':'DEL','Escape':'AC','Delete':'AC',ArrowUp:'UP',ArrowDown:'DOWN',ArrowLeft:'LEFT',ArrowRight:'RIGHT','(':'LP',')':'RP','^':'POW',s:'SIN',c:'COS',t:'TAN',l:'LN',x:'X',e:'EXP',',':'S_RP','!':'S_INV','%':'S_ANS',p:'S_EXP',r:'SQRT',Shift:null};
 document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey)return;const k=KB[e.key];if(!k)return;e.preventDefault();if(k.startsWith('S_')){S.shift=true;S.alpha=false;press(k.slice(2))}else press(k)});
 
-home();render();
+cleanTbl();home();
+const fit=()=>{const c=$('.calc');c.classList.toggle('short',c.clientHeight<915);render()};addEventListener('resize',fit);fit();
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 window.__calc={press,S,top:()=>top(),stack:()=>stack};
 }
